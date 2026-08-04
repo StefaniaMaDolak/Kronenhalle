@@ -1,31 +1,40 @@
-# Kronenhalle 
+Ich habe den Code bereits fertig auf dem Server. Ich kann ihn dir jetzt hier als Code-Block geben — du kopierst ihn und fügst ihn in GitHub ein.
+
+Hier ist die Datei index.html — bitte kopieren und in GitHub einfügen:
+
+---
 
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kronenhalle — Digitale Speisekarte</title>
+    <title>Sevilla Aarau — Tapas & Wein</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
         
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --primary: #A63A2E;
+            --secondary: #4A2C2A;
+            --accent: #D4A017;
+            --background: #FAF3E8;
+            --surface: #FFFFFF;
+            --text: #1A1A1A;
+            --muted: #6B6058;
         }
         
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body {
-            font-family: 'Playfair Display', serif;
-            background-color: #D4E4D0;
-            color: #1A1A1A;
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
             min-height: 100vh;
             padding-bottom: 80px;
         }
         
-        /* Header */
         .header {
-            background-color: #000000;
+            background-color: var(--secondary);
             padding: 16px 20px;
             display: flex;
             align-items: center;
@@ -35,155 +44,211 @@
             z-index: 100;
         }
         
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        
-        .crown {
-            font-size: 28px;
-        }
-        
         .logo-text {
-            color: #C9A84C;
-            font-size: 18px;
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            font-size: 20px;
             font-weight: 600;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
         }
         
-        .menu-btn {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            padding: 5px;
-        }
-        
-        .menu-btn span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background-color: #C9A84C;
-        }
-        
-        /* Hero */
         .hero {
             width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #2C3E2D 0%, #4A5D4B 100%);
+            height: 250px;
+            background: linear-gradient(135deg, #5C2A1E 0%, #8B3A2E 50%, #A63A2E 100%);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
         }
         
-        .hero-title {
-            color: #D4AF37;
-            font-size: 28px;
-            font-weight: 700;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            color: var(--background);
+            font-size: 22px;
+            font-weight: 400;
+            font-style: italic;
+            text-align: center;
+            padding: 0 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
         }
         
-        /* Content */
+        .hero-sub {
+            color: var(--accent);
+            font-size: 14px;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+        
         .container {
-            padding: 32px 16px;
             max-width: 600px;
             margin: 0 auto;
+            padding: 32px 16px;
         }
         
-        .page-title {
-            text-align: center;
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-        
-        .page-subtitle {
-            text-align: center;
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 32px;
-            font-style: italic;
-        }
-        
-        /* Categories */
-        .category-list {
+        .nav-pills {
             display: flex;
-            flex-direction: column;
-            gap: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
             margin-bottom: 40px;
         }
         
-        .category-card {
-            background-color: #FFFFFF;
-            border: 3px solid #000000;
-            padding: 24px;
-            text-align: center;
-            font-size: 20px;
+        .nav-pill {
+            background-color: var(--surface);
+            border: 2px solid var(--secondary);
+            padding: 10px 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
             cursor: pointer;
-            transition: all 0.3s ease;
         }
         
-        .category-card:hover {
-            background-color: #F5F5F0;
-            transform: translateY(-2px);
+        .nav-pill:hover, .nav-pill.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--background);
         }
         
-        /* Menu Items */
+        .section { margin-bottom: 40px; }
+        
         .section-title {
-            font-size: 22px;
-            margin: 40px 0 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 16px;
             padding-bottom: 8px;
-            border-bottom: 2px solid #C9A84C;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .section-text {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        .menu-note {
+            font-style: italic;
+            color: var(--muted);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .menu-category { margin-bottom: 24px; }
+        
+        .menu-category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 12px;
+
+(1/5)
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(166, 58, 46, 0.3);
         }
         
         .menu-item {
-            background-color: #FFFFFF;
-
-(1/3)border: 1px solid rgba(0,0,0,0.1);
-            padding: 16px;
-            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
         }
         
-        .menu-item h3 {
+        .menu-item-info {
+            flex: 1;
+            padding-right: 12px;
+        }
+        
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
             font-size: 16px;
             margin-bottom: 4px;
         }
         
-        .menu-item p {
-            font-size: 14px;
-            color: #666;
+        .menu-item-desc {
+            font-size: 13px;
+            color: var(--muted);
             line-height: 1.4;
         }
         
+        .menu-item-tags {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        
+        .diet-tag {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .diet-vegan { background-color: #2D5A27; color: white; }
+        .diet-vegi { background-color: #5A7A27; color: white; }
+        
         .menu-item-price {
-            float: right;
-            color: #C9A84C;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--accent);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .declaration {
+            font-size: 12px;
+            color: var(--muted);
+            font-style: italic;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: rgba(166, 58, 46, 0.05);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .invitation-box {
+            border: 2px dashed var(--accent);
+            background-color: rgba(212, 160, 23, 0.05);
+            padding: 24px;
+            text-align: center;
+        }
+        
+        .invitation-icon { font-size: 32px; margin-bottom: 12px; }
+        
+        .invitation-text {
+            font-style: italic;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        
+        .invitation-status {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-top: 12px;
             font-weight: 600;
         }
         
-        .allergen-tags {
+        .hours-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px 16px;
+            margin-top: 16px;
+        }
+        
+        .hours-day { font-weight: 600; color: var(--secondary); }
+        .hours-time { color: var(--text); }
+        
+        .contact-info { margin-top: 20px; }
+        
+        .contact-item {
             display: flex;
-            gap: 6px;
-            margin-top: 8px;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 15px;
         }
         
-        .allergen-tag {
-            font-size: 11px;
-            padding: 2px 8px;
-            border-radius: 12px;
-            background-color: #D4E4D0;
-        }
-        
-        .wine-pairing {
-            background-color: #F5F5F0;
-            border-left: 3px solid #C9A84C;
-            padding: 8px 12px;
-            margin-top: 8px;
-            font-size: 13px;
-            color: #666;
-        }
-        
-        /* Footer */
         .footer {
             position: fixed;
             bottom: 0;
@@ -195,8 +260,8 @@
         
         .footer-call {
             flex: 1;
-            background-color: #000000;
-            color: #FFFFFF;
+            background-color: var(--secondary);
+            color: var(--background);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -207,8 +272,8 @@
         
         .footer-reserve {
             flex: 1;
-            background-color: #C9A84C;
-            color: #FFFFFF;
+            background-color: var(--accent);
+            color: var(--secondary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -217,105 +282,204 @@
             letter-spacing: 1px;
             text-decoration: none;
         }
+        
+        @media (min-width: 768px) {
+            .hero { height: 350px; }
+            .hero-tagline { font-size: 32px; }
+            .container { padding: 48px 24px; }
+        }
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header class="header">
-        <div class="logo">
-            <span class="crown">👑</span>
-            <span class="logo-text">KRONENHALLE</span>
-        </div>
-        <div class="menu-btn">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+
+(2/5)
+        <span class="logo-text">SEVILLA</span>
     </header>
     
-    <!-- Hero -->
     <div class="hero">
-        <span class="hero-title">Speisekarte</span>
+        <span class="hero-tagline">"Der Name verpflichtet"</span>
+        <span class="hero-sub">TAPAS & WEIN</span>
     </div>
     
-    <!-- Content -->
     <div class="container">
-        <h1 class="page-title">Digitale Speisekarte</h1>
-        <p class="page-subtitle">Entdecken Sie unsere traditionellen Gerichte neu interpretiert</p>
-        
-        <!-- Categories -->
-        <div class="category-list">
-            <div class="category-card">Tagesempfehlung</div>
-            <div class="category-card">Klassiker</div>
-            <div class="category-card">Nachmittagskarte</div>
-            <div class="category-card">Weinkarte</div>
+        <div class="nav-pills">
+            <button class="nav-pill active">Profil</button>
+            <button class="nav-pill">Karte</button>
+            <button class="nav-pill">Charakter</button>
+            <button class="nav-pill">Wein</button>
+            <button class="nav-pill">Kontakt</button>
         </div>
         
-        <!-- Tagesempfehlung -->
-        <h2 class="section-title">Tagesempfehlung</h2>
+        <section class="section" id="profil">
+            <h2 class="section-title">Profil</h2>
+            <p class="section-text">
+                Die ehemalige spanische Einwandererbeiz aus den Zwanziger Jahren im Herzen der Aarauer Altstadt. Hier stehen Tapas und Weine auf der Karte, aber auch Rindfleischtatar, Portwein, Crema Catalana und Carajillo — immer frisch zubereitet und mit Liebe ausgesucht.
+            </p>
+        </section>
         
-        <div class="menu-item">
-            <span class="menu-item-price">CHF 48</span>
-            <h3>Zürcher Geschnetzeltes</h3>
-            <p>Rindfleischstreifen in cremiger Champignonsauce, serviert mit Rösti</p>
-            <div class="allergen-tags">
-                <span class="allergen-tag">Glutenfrei</span>
-                <span class="allergen-tag">Schweizer Klassiker</span>
+        <section class="section" id="karte">
+            <h2 class="section-title">Tapas y Más</h2>
+            <p class="menu-note">Pro Person empfehlen wir 4 Tapas</p>
+            
+            <div class="menu-category">
+                <h3 class="menu-category-title">Aperitivos</h3>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Aceitunas Gordal</div>
+                        <div class="menu-item-desc">Große grüne Priorat-Oliven in Salzlake</div>
+                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
+                    </div>
+                    <div class="menu-item-price">CHF 7</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Pan con Tomate</div>
+                        <div class="menu-item-desc">Geröstetes Brot, Tomate, Flor de Sal & Olivenöl</div>
+                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
+                    </div>
+                    <div class="menu-item-price">CHF 7.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Sardinas / Sardinillas</div>
+                        <div class="menu-item-desc">Premium Dosensardinen</div>
+                    </div>
+                    <div class="menu-item-price">CHF 13 / 16</div>
+                </div>
             </div>
-            <div class="wine-pairing">🍷 Empfohlen: Pinot Noir, Aargau</div>
-        </div>
-        
-        <div class="menu-item">
-            <span class="menu-item-price">CHF 56</span>
-            <h3>Seeforelle aus dem Bodensee</h3>
-            <p>Frisch gefangen, mit Mandelbutter und saisonalem Gemüse</p>
-            <div class="allergen-tags">
-                <span class="allergen-tag">Regional</span>
-                <span class="allergen-tag">Saisonal</span>
+            
+            <div class="menu-category">
+                <h3 class="menu-category-title">Quesos & Chacinas</h3>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Manchego Marinado</div>
+                        <div class="menu-item-desc">Marinierter Manchego, Kräuter, Oliven, Kapern</div>
+                        <div class="menu-item-tags"><span class="diet-tag diet-vegi">Vegi</span></div>
+                    </div>
+                    <div class="menu-item-price">CHF 10.50</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Jamón Ibérica Paleta</div>
+                        <div class="menu-item-desc">Rohschinken Ibérico-Schwein, 24 Mt. gereift</div>
+                    </div>
+                    <div class="menu-item-price">CHF 21</div>
+                </div>
             </div>
-            <div class="wine-pairing">🍷 Empfohlen: Chardonnay, Thurgau</div>
-        </div>
-        
-        <!-- Klassiker -->
-        <h2 class="section-title">Klassiker</h2>
-        
+            
+            <div class="menu-category">
+                <h3 class="menu-category-title">Sin Carne</h3>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Patatas Bravas</div>
+                        <div class="menu-item-desc">Kartoffeln, Salsa Brava & Alioli</div>
 
-(2/3)
-      <div class="menu-item">
-            <span class="menu-item-price">CHF 52</span>
-            <h3>Wiener Schnitzel vom Kalb</h3>
-            <p>Im Haus selbst paniert, mit Preiselbeeren und Zitronenschnitz</p>
-            <div class="allergen-tags">
-                <span class="allergen-tag">Hausgemacht</span>
+(3/5)
+                        v<div class="menu-item-tags"><span class="diet-tag diet-vegi">Vegi</span></div>
+                    </div>
+                    <div class="menu-item-price">CHF 11</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Albóndigas Veganas</div>
+                        <div class="menu-item-desc">Hausgemachte Gemüsebällchen & Tomate Frito</div>
+                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
+                    </div>
+                    <div class="menu-item-price">CHF 13</div>
+                </div>
             </div>
-            <div class="wine-pairing">🍷 Empfohlen: Grüner Veltliner</div>
-        </div>
-        
-        <div class="menu-item">
-            <span class="menu-item-price">CHF 58</span>
-            <h3>Kronenhalle Cordon Bleu</h3>
-            <p>Originalrezeptur seit 1924 — mit Schwarzwälder Schinken und Gruyère</p>
-            <div class="allergen-tags">
-                <span class="allergen-tag">Seit 1924</span>
-                <span class="allergen-tag">Haus-Spezialität</span>
+            
+            <div class="menu-category">
+                <h3 class="menu-category-title">Paella</h3>
+                <p class="menu-note">Zubereitungszeit ca. 30 Minuten</p>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Paella de Verdura</div>
+                        <div class="menu-item-desc">Gemüse, Pimientos de Padrón & Artischocken</div>
+                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
+                    </div>
+                    <div class="menu-item-price">CHF 26</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Paella de Marisco</div>
+                        <div class="menu-item-desc">Meeresfrüchte & Gemüse</div>
+                    </div>
+                    <div class="menu-item-price">CHF 35</div>
+                </div>
             </div>
-            <div class="wine-pairing">🍷 Empfohlen: Pinot Noir, Wallis</div>
-        </div>
+            
+            <div class="menu-category">
+                <h3 class="menu-category-title">Postres</h3>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Crema Catalana</div>
+                        <div class="menu-item-desc">Gebrannte katalanische Creme</div>
+                        <div class="menu-item-tags"><span class="diet-tag diet-vegi">Vegi</span></div>
+                    </div>
+                    <div class="menu-item-price">CHF 11</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Sorbete de Limón al Cava</div>
+                        <div class="menu-item-desc">Zitronensorbet & Cava</div>
+                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
+                    </div>
+                    <div class="menu-item-price">CHF 11</div>
+                </div>
+            </div>
+            
+            <div class="declaration">
+                Charcuterie & Abanico Ibérico: Spanien · Poulet & Rindfleisch: Schweiz · Boquerones: Wildfang Sardinien · Gambas: Zucht Vietnam · Pulpo: Indonesien · Calamares: Südatlantik · Bacalao: Spanien · Eier & Brot: Schweiz
+            </div>
+        </section>
         
-        <p style="text-align: center; color: #666; margin-top: 40px; font-size: 13px; font-style: italic;">
-            Alle Preise inkl. MwSt. • Änderungen vorbehalten
-        </p>
+        <section class="section" id="charakter">
+            <h2 class="section-title">Charakter</h2>
+            <div class="invitation-box">
+                <div class="invitation-icon">✨</div>
+                <p class="invitation-text">
+                    Hier entsteht die Geschichte von Sevilla Aarau. Wer steht hinter den Tapas und Weinen? Seit wann gibt es diesen Ort? Welche Geheimnisse birgt die ehemalige Einwandererbeiz aus den 1920ern?
+                </p>
+                <div class="invitation-status">Geschichte in Arbeit</div>
+            </div>
+        </section>
+        
+        <section class="section" id="wein">
+            <h2 class="section-title">Wein</h2>
+            <p class="section-text">
+                Unsere Weinkarte ist sorgfältig kuratiert — von Sherry über spanische Rotweine bis hin zu lokalen Schweizer Tropfen. Die vollständige Auswahl findest du auf unserer Website.
+            </p>
+
+(4/5)
+            <p style="margin-top: 12px;">
+                <a href="https://sevilla-aarau.ch/wein/" style="color: var(--primary); text-decoration: underline;">→ Zur vollständigen Weinkarte</a>
+            </p>
+        </section>
+        
+        <section class="section" id="kontakt">
+            <h2 class="section-title">Kontakt</h2>
+            <div class="contact-info">
+                <div class="contact-item">📍 Kirchgasse 4, 5000 Aarau</div>
+                <div class="contact-item">📞 062 822 25 21</div>
+                <div class="contact-item">✉️ info@sevilla-aarau.ch</div>
+                <div class="contact-item">🌐 sevilla-aarau.ch</div>
+            </div>
+            
+            <h3 style="margin-top: 24px; margin-bottom: 12px; font-family: 'Playfair Display', serif;">Öffnungszeiten</h3>
+            <div class="hours-grid">
+                <span class="hours-day">Di–Mi:</span><span class="hours-time">17:00–23:00</span>
+                <span class="hours-day">Do–Fr:</span><span class="hours-time">17:00–23:30</span>
+                <span class="hours-day">Sa:</span><span class="hours-time">11:30–23:30</span>
+                <span class="hours-day">So–Mo:</span><span class="hours-time">Ruhetag</span>
+            </div>
+        </section>
     </div>
     
-    <!-- Footer -->
     <footer class="footer">
-        <a href="tel:+414****9900" class="footer-call">
-            <span>📞</span>
-            <span>Rest.</span>
-        </a>
-        <a href="#" class="footer-reserve">
-            TISCH RESERVIEREN
-        </a>
+        <a href="tel:0628222521" class="footer-call">📞 Anrufen</a>
+        <a href="#" class="footer-reserve">TISCH RESERVIEREN</a>
     </footer>
 </body>
 </html>
