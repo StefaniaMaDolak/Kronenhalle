@@ -207,23 +207,25 @@
     }
     .body-copy {
       margin: 0;
-      font-size: 25px;
-      line-height: 1.46;
-      letter-spacing: .055em;
+      font-size: 21px;
+      line-height: 1.55;
+      letter-spacing: .025em;
     }
     .body-copy + .body-copy { margin-top: 43px; }
     .body-copy strong { font-weight: 700; }
 
     .profile-card .section-title { margin-bottom: 49px; }
+    .profile-card .hero-subtitle { font-size: 26px; }
+    .profile-card .hero-location { font-size: 18px; }
     .profile-card .contact-block { margin-top: 56px; text-align: center; }
-    .contact-block .brand { margin: 0; font-weight: 700; font-size: 22px; }
-    .contact-block .address { margin: 6px 0 0; font-size: 19px; letter-spacing: .08em; }
+    .contact-block .brand { margin: 0; font-weight: 700; font-size: 18px; }
+    .contact-block .address { margin: 6px 0 0; font-size: 18px; letter-spacing: .04em; }
     .contact-links {
       margin: 35px auto 0;
       display: grid;
       gap: 8px;
-      font-size: 16px;
-      letter-spacing: .08em;
+      font-size: 18px;
+      letter-spacing: .04em;
     }
     .contact-links a { text-decoration: none; }
     .contact-links a:hover { text-decoration: underline; }
@@ -236,7 +238,7 @@
       display: grid;
       grid-template-columns: 1fr 1.25fr;
       gap: 13px 30px;
-      font-size: 21px;
+      font-size: 18px;
       line-height: 1.2;
     }
     .hours span:nth-child(odd) { text-align: left; }
@@ -285,13 +287,13 @@
     }
     .menu-panel h3 {
       margin: 34px 0 12px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 35px;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 24px;
       font-weight: 600;
       border-bottom: 2px solid var(--yellow);
     }
     .menu-panel h3:first-child { margin-top: 0; }
-    .menu-note { margin: 0 0 18px; font-size: 15px; font-style: italic; }
+    .menu-note { margin: 0 0 18px; font-size: 16px; font-style: italic; }
     .menu-item {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -299,9 +301,9 @@
       padding: 14px 0;
       border-bottom: 1px solid rgba(0,0,0,.13);
     }
-    .menu-item b { font-size: 17px; }
-    .menu-item small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; }
-    .price { font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; font-weight: 600; }
+    .menu-item b { font-size: 16px; }
+    .menu-item small { display: block; margin-top: 4px; font-size: 16px; line-height: 1.45; }
+    .price { font-family: "Montserrat", Arial, sans-serif; font-size: 16px; font-weight: 600; }
     .tag { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px; background: #59643a; color: white; font-size: 10px; text-transform: uppercase; }
     .declaration { margin: 24px 0 0; font-size: 11px; line-height: 1.5; }
     .official-menu-link {
@@ -317,31 +319,18 @@
     }
 
     .values-card .section-title { margin-bottom: 50px; }
-    .value-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 37px 56px;
-    }
-    .value-grid h3 {
-      margin: 0 0 15px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 30px;
-      font-weight: 500;
-      line-height: 1;
-    }
-    .value-grid p { margin: 0; font-size: 16px; line-height: 1.45; letter-spacing: .035em; }
 
     .team-card { padding-top: 66px; }
     .team-card .section-title { margin-bottom: 48px; }
-    .team-list { display: grid; gap: 40px; }
+    .team-list { display: grid; gap: 30px; margin: 42px 0; }
     .team-member {
       display: grid;
-      grid-template-columns: 176px 1fr;
+      grid-template-columns: 96px 1fr;
       align-items: center;
-      gap: 37px;
+      gap: 24px;
     }
     .team-photo {
-      width: 176px;
+      width: 96px;
       aspect-ratio: 1;
       border-radius: 50%;
       display: grid;
@@ -351,42 +340,38 @@
       background: linear-gradient(145deg, rgba(228,197,55,.82), rgba(109,76,41,.56));
       box-shadow: 0 9px 20px rgba(0,0,0,.14);
       color: rgba(255,255,255,.95);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 62px;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 34px;
       font-weight: 500;
     }
     .team-member:nth-child(2) .team-photo { background: linear-gradient(145deg, rgba(186,132,83,.72), rgba(67,46,29,.61)); }
     .team-member:nth-child(3) .team-photo { background: linear-gradient(145deg, rgba(197,174,137,.84), rgba(92,85,68,.62)); }
     .team-member h3 {
-      margin: 0 0 12px;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 33px;
-      font-weight: 500;
-      line-height: 1;
+      display: inline;
+      margin: 0;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.55;
     }
-    .team-member p { margin: 0; font-size: 15px; line-height: 1.45; letter-spacing: .035em; }
+    .team-member p { display: inline; margin: 0; font-size: 21px; line-height: 1.55; letter-spacing: .025em; }
 
     .character-card .section-title { margin-bottom: 46px; }
-    .character-card .body-copy { text-align: center; }
-    .character-card .body-copy + .body-copy { margin-top: 51px; }
+    .character-card .body-copy { text-align: left; }
+    .character-card .body-copy + .body-copy { margin-top: 0; }
 
-    .present-card .section-title { margin-bottom: 72px; }
-    .idea-list { display: grid; gap: 54px; }
-    .idea {
-      display: grid;
-      grid-template-columns: 108px 1fr;
-      gap: 35px;
-      align-items: center;
+    .present-card .section-title { margin-bottom: 58px; }
+    .idea-list { display: grid; gap: 38px; margin-top: 40px; }
+    .idea { display: block; }
+    .idea h3 {
+      margin: 0;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: .025em;
     }
-    .idea-icon {
-      width: 108px;
-      height: 108px;
-      display: grid;
-      place-items: center;
-    }
-    .idea-icon svg { width: 100%; height: 100%; stroke: #111; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
-    .idea h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: .03em; }
-    .idea p { margin: 0; font-size: 15px; line-height: 1.45; letter-spacing: .04em; }
+    .idea p { margin: 0; font-size: 21px; line-height: 1.55; letter-spacing: .025em; }
 
     .visually-hidden {
       position: absolute !important;
@@ -428,10 +413,15 @@
       .body-copy { font-size: 17px; line-height: 1.52; letter-spacing: .035em; }
       .body-copy + .body-copy { margin-top: 31px; }
       .profile-card .section-title { margin-bottom: 37px; }
+      .profile-card .hero-subtitle { font-size: 22px; }
+      .profile-card .hero-location,
+      .profile-card .contact-block .brand,
+      .profile-card .contact-block .address,
+      .profile-card .contact-links,
+      .profile-card .hours { font-size: 17px; }
       .profile-card .contact-block { margin-top: 38px; }
-      .hours { margin-top: 35px; padding: 30px 0; gap: 10px 15px; font-size: 16px; }
-      .contact-links { margin-top: 26px; font-size: 12px; }
-      .contact-block .address { font-size: 14px; }
+      .hours { margin-top: 35px; padding: 30px 0; gap: 10px 15px; }
+      .contact-links { margin-top: 26px; }
       .menu-card { padding-top: 53px; }
       .menu-card .section-title { margin-bottom: 38px; }
       .menu-cta-wrap { margin: 35px -13px 42px; grid-template-columns: 53px 1fr 57px; gap: 5px; }
@@ -440,21 +430,15 @@
       .menu-cta { min-height: 84px; border-radius: 14px; font-size: 22px; }
       .menu-panel.is-open { margin-top: 42px; }
       .menu-panel-inner { padding: 29px 20px; }
-      .menu-panel h3 { font-size: 29px; }
-      .value-grid { grid-template-columns: 1fr; gap: 29px; }
-      .value-grid h3 { font-size: 28px; }
+      .menu-panel h3 { font-size: 22px; }
       .team-list { gap: 35px; }
-      .team-member { grid-template-columns: 108px 1fr; gap: 20px; }
-      .team-photo { width: 108px; font-size: 43px; }
-      .team-member h3 { font-size: 26px; }
-      .team-member p { font-size: 13px; }
-      .character-card .body-copy + .body-copy { margin-top: 38px; }
+      .team-member { grid-template-columns: 76px 1fr; gap: 17px; }
+      .team-photo { width: 76px; font-size: 27px; }
+      .team-member h3, .team-member p { font-size: 17px; }
+      .character-card .body-copy + .body-copy { margin-top: 0; }
       .present-card .section-title { margin-bottom: 48px; }
-      .idea-list { gap: 39px; }
-      .idea { grid-template-columns: 74px 1fr; gap: 21px; }
-      .idea-icon { width: 74px; height: 74px; }
-      .idea h3 { font-size: 17px; }
-      .idea p { font-size: 13px; }
+      .idea-list { gap: 31px; margin-top: 31px; }
+      .idea h3, .idea p { font-size: 17px; }
     }
 
     @media (max-width: 370px) {
@@ -462,8 +446,8 @@
       .hero-name { font-size: 39px; }
       .hero-nav { width: 228px; }
       .section-card { padding-left: 23px; padding-right: 23px; }
-      .team-member { grid-template-columns: 88px 1fr; gap: 17px; }
-      .team-photo { width: 88px; font-size: 37px; }
+      .team-member { grid-template-columns: 68px 1fr; gap: 15px; }
+      .team-photo { width: 68px; font-size: 24px; }
       .menu-cta { font-size: 18px; }
     }
 
@@ -588,70 +572,58 @@
     <section class="content-section" id="werte" aria-labelledby="werte-title">
       <div class="section-label">WERTE</div>
       <div class="section-card values-card">
-        <h2 class="section-title" id="werte-title">WAS UNS WICHTIG IST</h2>
-        <div class="value-grid">
-          <article><h3>Genuss</h3><p>Zeit haben. Teilen. Geniessen.</p></article>
-          <article><h3>Ehrlichkeit</h3><p>Keine Show. Keine Verkleidung.</p></article>
-          <article><h3>Nähe</h3><p>Persönlich, aufmerksam, echt.</p></article>
-          <article><h3>Qualität</h3><p>Gute Produkte, sauber gemacht.</p></article>
-          <article><h3>Leichtigkeit</h3><p>Unkompliziert und ungezwungen.</p></article>
-          <article><h3>Beständigkeit</h3><p>Wiederkommen, weil es sich richtig anfühlt.</p></article>
-        </div>
+        <h2 class="section-title" id="werte-title">ANSPRUCH</h2>
+        <p class="body-copy">Was auf den Teller kommt, ist <strong>eine Entscheidung – keine Selbstverständlichkeit.</strong></p>
+        <p class="body-copy">Jamón aus Trevélez, gereift über zwei Jahre. Salami von Casa Riera Ordeix, einem katalanischen Familienbetrieb.</p>
+        <p class="body-copy">Kein Zufall, sondern Anspruch. Man merkt einem Gericht an, ob jemand es einfach gemacht hat, oder <strong>ob jemand es gemacht hat, weil es ihm wichtig ist.</strong></p>
+        <p class="body-copy">Bei Sevilla ist es Letzteres.</p>
       </div>
     </section>
 
     <section class="content-section" id="team" aria-labelledby="team-title">
       <div class="section-label">TEAM</div>
       <div class="section-card team-card">
-        <h2 class="section-title" id="team-title">GEMEINSAM FÜR DICH DA</h2>
+        <h2 class="section-title" id="team-title">LA FAMILIA</h2>
+        <p class="body-copy">Hinter jeder Tapa steht jemand, der weiß, warum genau dieses Gewürz, genau diese Herkunft, genau dieses Rezept.</p>
         <div class="team-list">
           <article class="team-member">
-            <div class="team-photo" role="img" aria-label="Platzhalterbild für Danilo">D</div>
-            <div><h3>Danilo</h3><p>Gastgeber aus Überzeugung.<br>Verbindet Genuss mit echter Nähe.</p></div>
+            <div class="team-photo" role="img" aria-label="Platzhalterbild für Dendi">D</div>
+            <div><h3>Dendi</h3><p> sorgt dafür, dass die Küche nicht nur kocht, sondern erzählt.</p></div>
           </article>
           <article class="team-member">
-            <div class="team-photo" role="img" aria-label="Platzhalterbild für Ervis">E</div>
-            <div><h3>Ervis</h3><p>Hält den Raum zusammen.<br>Ruhig, aufmerksam, zuverlässig.</p></div>
+            <div class="team-photo" role="img" aria-label="Platzhalterbild für Elly">E</div>
+            <div><h3>Elly</h3><p> empfängt dich so, dass du dich nicht wie ein Gast fühlst, sondern wie jemand, der zurückkommt.</p></div>
           </article>
           <article class="team-member">
-            <div class="team-photo" role="img" aria-label="Platzhalterbild für Aitor">A</div>
-            <div><h3>Aitor</h3><p>Bringt Spanien auf den Teller.<br>Frisch, ehrlich und mit Erfahrung.</p></div>
+            <div class="team-photo" role="img" aria-label="Platzhalterbild für Alex">A</div>
+            <div><h3>Alex</h3><p> wählt jeden Wein so aus, als würde er ihn selbst am Tisch mittrinken wollen.</p></div>
           </article>
         </div>
+        <p class="body-copy">Das ist kein Zufallsteam – das ist eine bewusste Wahl von Menschen, die Tapas nicht als Trend, sondern als Tradition verstehen.</p>
       </div>
     </section>
 
     <section class="content-section" id="character" aria-labelledby="character-title">
       <div class="section-label">CHARACTER</div>
       <div class="section-card character-card">
-        <h2 class="section-title" id="character-title">CHARACTER</h2>
-        <p class="body-copy">Character zeigt sich nicht darin, alles neu zu machen – sondern darin, <strong>zu wissen, was bleiben soll.</strong></p>
-        <p class="body-copy">Sevilla ist ein Ort für Menschen, die Genuss schätzen und Ehrlichkeit spüren.</p>
-        <p class="body-copy">Eine Tapas Bar im Herzen der Aarauer Altstadt – <strong>persönlich, warm und ungezwungen.</strong></p>
-        <p class="body-copy"><strong>Kein Konzept.<br>Kein Trend.</strong><br>Ein Ort, der aus Haltung lebt.</p>
+        <h2 class="section-title" id="character-title">DESDE SIEMPRE</h2>
+        <p class="body-copy">Sevilla war nicht immer ein Tapas-Restaurant im heutigen Sinn. Seine Wurzeln reichen zurück in die 1920er Jahre – zu einer Zeit, als spanische Einwanderer in Aarau <strong>einen Ort suchten, der nach Zuhause schmeckte.</strong> Was als Einwandererbeiz begann, ist heute ein Ort, der genau das bewahrt hat: die Ehrlichkeit einer Küche, die nicht beeindrucken will, sondern verbinden. Wer heute hier sitzt, isst nicht nur Tapas – er sitzt an einem Tisch, der seit fast hundert Jahren für dasselbe steht: <strong>dass gutes Essen und echte Gastfreundschaft keine Frage der Zeit sind.</strong></p>
       </div>
     </section>
 
     <section class="content-section" id="praesent" aria-labelledby="praesent-title">
       <div class="section-label">PRÄSENT</div>
       <div class="section-card present-card">
-        <h2 class="section-title" id="praesent-title">GESCHENKIDEEN</h2>
+        <h2 class="section-title" id="praesent-title">SPANIEN FÜR DICH</h2>
+        <p class="body-copy">Ideen:</p>
         <div class="idea-list">
           <article class="idea">
-            <div class="idea-icon" aria-hidden="true"><svg viewBox="0 0 110 110"><path d="M12 43h86v55H12zM7 30h96v19H7zM55 30v68M23 30q-4-13 6-17 12-4 26 17M87 30q4-13-6-17-12-4-26 17"/></svg></div>
-            <div><h3>GUTSCHEIN</h3><p>Verschenke Genuss, Zeit und einen Abend im Sevilla.</p></div>
+            <h3>1. Ein Reise-Tipp zu Sevilla (der Stadt)</h3>
+            <p>Ein kleiner, persönlicher Hinweis, falls jemand tatsächlich mal ins echte Sevilla reist – ein Ort, den nur Locals kennen, ein Ritual, eine Tageszeit für die Stadt.</p>
           </article>
           <article class="idea">
-            <div class="idea-icon" aria-hidden="true"><svg viewBox="0 0 110 110"><path d="M28 96h54M41 96l4-57h20l4 57M48 39q-7-11 1-24h12q8 13 1 24M45 57h20M40 68q-15-3-22 10 13 8 23 0M69 69q17-4 24 9-14 9-24 0M46 30h18"/></svg></div>
-            <div><h3>FLASCHE WEIN</h3><p>Ein Lieblingswein aus unserer Auswahl – persönlich ausgesucht.</p></div>
-          </article>
-          <article class="idea">
-            <div class="idea-icon" aria-hidden="true"><svg viewBox="0 0 110 110"><path d="M14 93h82M24 93V48q0-8 8-8h46q8 0 8 8v45M32 40q0-13 13-13h20q13 0 13 13M18 22q15 2 21-12 8 14 23 0 7 14 25 12M44 63h22M39 74h32"/></svg></div>
-            <div><h3>SPANISCHER GESCHENKKORB</h3><p>Feine Kleinigkeiten zum Teilen und Geniessen.</p></div>
-          </article>
-          <article class="idea">
-            <div class="idea-icon" aria-hidden="true"><svg viewBox="0 0 110 110"><path d="M13 20h84v54H13zM20 29h70M20 66h70M28 74v15M82 74v15M28 89h54M35 40h17v17H35zM60 40h17v17H60z"/></svg></div>
-            <div><h3>SPANISCHER ABEND</h3><p>Ein gemeinsamer Abend mit Tapas, Wein und Zeit.</p></div>
+            <h3>2. Ein Gedanke zur Langsamkeit</h3>
+            <p>Etwas über die spanische Tapas-Kultur selbst als Lebensphilosophie – warum man in Spanien nicht “schnell isst”, sondern über Stunden hinweg klein und gemeinsam:<br><em>“Tapas sind kein schnelles Essen. Sie sind eine Einladung, langsamer zu werden.”</em></p>
           </article>
         </div>
       </div>
