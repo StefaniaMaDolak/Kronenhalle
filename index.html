@@ -1,479 +1,677 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sevilla Aarau — Tapas & Wein</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
-        
-        :root {
-            --primary: #A63A2E;
-            --secondary: #4A2C2A;
-            --accent: #D4A017;
-            --background: #FAF3E8;
-            --surface: #FFFFFF;
-            --text: #1A1A1A;
-            --muted: #6B6058;
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Source Sans Pro', sans-serif;
-            background-color: var(--background);
-            color: var(--text);
-            min-height: 100vh;
-            padding-bottom: 80px;
-        }
-        
-        .header {
-            background-color: var(--secondary);
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .logo-text {
-            font-family: 'Playfair Display', serif;
-            color: var(--accent);
-            font-size: 20px;
-            font-weight: 600;
-            letter-spacing: 2px;
-        }
-        
-        .hero {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, #5C2A1E 0%, #8B3A2E 50%, #A63A2E 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .hero-tagline {
-            font-family: 'Playfair Display', serif;
-            color: var(--background);
-            font-size: 22px;
-            font-weight: 400;
-            font-style: italic;
-            text-align: center;
-            padding: 0 20px;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
-        }
-        
-        .hero-sub {
-            color: var(--accent);
-            font-size: 14px;
-            margin-top: 8px;
-            letter-spacing: 2px;
-        }
-        
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 32px 16px;
-        }
-        
-        .nav-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 40px;
-        }
-        
-        .nav-pill {
-            background-color: var(--surface);
-            border: 2px solid var(--secondary);
-            padding: 10px 20px;
-            font-family: 'Playfair Display', serif;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        
-        .nav-pill:hover, .nav-pill.active {
-            background-color: var(--primary);
-            border-color: var(--primary);
-            color: var(--background);
-        }
-        
-        .section { margin-bottom: 40px; }
-        
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            margin-bottom: 16px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--accent);
-        }
-        
-        .section-text {
-            font-size: 15px;
-            line-height: 1.7;
-        }
-        
-        .menu-note {
-            font-style: italic;
-            color: var(--muted);
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-        
-        .menu-category { margin-bottom: 24px; }
-        
-        .menu-category-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 18px;
-            color: var(--primary);
-            margin-bottom: 12px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d8c29f">
+  <meta name="description" content="Sevilla Aarau – Tapas & Wein in der Aarauer Altstadt">
+  <title>Sevilla Aarau — Tapas & Wein</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #11100f;
+      --paper: rgba(255,255,255,.70);
+      --paper-strong: rgba(255,255,255,.91);
+      --yellow: #e4c537;
+      --yellow-soft: rgba(228,197,55,.80);
+      --line: rgba(24,19,14,.78);
+      --radius: 30px;
+      --content-width: 725px;
+    }
 
-(1/5)
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(166, 58, 46, 0.3);
-        }
-        
-        .menu-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
-        
-        .menu-item-info {
-            flex: 1;
-            padding-right: 12px;
-        }
-        
-        .menu-item-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 16px;
-            margin-bottom: 4px;
-        }
-        
-        .menu-item-desc {
-            font-size: 13px;
-            color: var(--muted);
-            line-height: 1.4;
-        }
-        
-        .menu-item-tags {
-            display: flex;
-            gap: 6px;
-            margin-top: 6px;
-        }
-        
-        .diet-tag {
-            font-size: 10px;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .diet-vegan { background-color: #2D5A27; color: white; }
-        .diet-vegi { background-color: #5A7A27; color: white; }
-        
-        .menu-item-price {
-            font-family: 'Playfair Display', serif;
-            font-size: 16px;
-            color: var(--accent);
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        
-        .declaration {
-            font-size: 12px;
-            color: var(--muted);
-            font-style: italic;
-            margin-top: 20px;
-            padding: 12px;
-            background-color: rgba(166, 58, 46, 0.05);
-            border-left: 3px solid var(--primary);
-        }
-        
-        .invitation-box {
-            border: 2px dashed var(--accent);
-            background-color: rgba(212, 160, 23, 0.05);
-            padding: 24px;
-            text-align: center;
-        }
-        
-        .invitation-icon { font-size: 32px; margin-bottom: 12px; }
-        
-        .invitation-text {
-            font-style: italic;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-        
-        .invitation-status {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent);
-            margin-top: 12px;
-            font-weight: 600;
-        }
-        
-        .hours-grid {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 8px 16px;
-            margin-top: 16px;
-        }
-        
-        .hours-day { font-weight: 600; color: var(--secondary); }
-        .hours-time { color: var(--text); }
-        
-        .contact-info { margin-top: 20px; }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-            font-size: 15px;
-        }
-        
-        .footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            display: flex;
-            height: 60px;
-        }
-        
-        .footer-call {
-            flex: 1;
-            background-color: var(--secondary);
-            color: var(--background);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 14px;
-            text-decoration: none;
-        }
-        
-        .footer-reserve {
-            flex: 1;
-            background-color: var(--accent);
-            color: var(--secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-decoration: none;
-        }
-        
-        @media (min-width: 768px) {
-            .hero { height: 350px; }
-            .hero-tagline { font-size: 32px; }
-            .container { padding: 48px 24px; }
-        }
-    </style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 280px;
+      color: var(--ink);
+      font-family: "Montserrat", Arial, sans-serif;
+      background: #d8c29f;
+      overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .viewport-background,
+    .viewport-background::after {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      pointer-events: none;
+      background-image: url("assets/sevilla-background.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
+    .viewport-background::after {
+      z-index: -1;
+      background: rgba(244,221,182,.04);
+    }
+
+    .ccq-logo {
+      position: fixed;
+      z-index: 20;
+      top: max(28px, env(safe-area-inset-top));
+      left: max(19px, env(safe-area-inset-left));
+      width: 105px;
+      height: auto;
+      opacity: .88;
+      pointer-events: none;
+    }
+
+    .page { width: 100%; }
+
+    .hero {
+      width: min(var(--content-width), calc(100% - 42px));
+      min-height: 1000px;
+      margin: 207px auto 118px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 218px 28px 66px;
+      border-radius: var(--radius);
+      background: var(--paper);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .business-card {
+      position: absolute;
+      top: -176px;
+      left: 50%;
+      width: min(597px, calc(100% - 62px));
+      aspect-ratio: 800 / 457;
+      transform: translateX(-50%);
+      perspective: 1400px;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      border-radius: 7px;
+      filter: drop-shadow(0 17px 16px rgba(0,0,0,.23));
+    }
+    .business-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 7px; }
+    .business-card-inner {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: transform .72s cubic-bezier(.2,.7,.2,1);
+      transform-style: preserve-3d;
+    }
+    .business-card.is-flipped .business-card-inner { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 7px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: white;
+    }
+    .card-face.back { transform: rotateY(180deg); }
+    .card-face img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero-name,
+    .section-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      line-height: .98;
+      letter-spacing: .01em;
+      text-align: center;
+    }
+    .hero-name { font-size: clamp(48px, 6.2vw, 62px); }
+    .hero-subtitle {
+      margin: 36px 0 0;
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: .23em;
+      text-align: center;
+    }
+    .hero-location {
+      margin: 7px 0 0;
+      font-size: 19px;
+      letter-spacing: .18em;
+      text-align: center;
+    }
+    .pin { color: #ef4b50; letter-spacing: 0; }
+
+    .hero-nav {
+      width: 282px;
+      max-width: 100%;
+      margin-top: 44px;
+      display: grid;
+      gap: 14px;
+    }
+    .pill,
+    .section-label {
+      min-height: 73px;
+      border: 0;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-strong);
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: .02em;
+      text-align: center;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .pill:hover, .pill:focus-visible { transform: translateY(-2px); background: #fff; }
+    .pill.menu-pill { background: var(--yellow-soft); }
+
+    .swipe-cue {
+      margin-top: 20px;
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-align: center;
+      opacity: .65;
+    }
+    .swipe-cue::after { content: "↓"; display: block; margin-top: 3px; font-size: 20px; letter-spacing: 0; }
+
+    .content-section {
+      width: 100%;
+      margin: 0 auto 118px;
+      padding: 0 0 0;
+      scroll-margin-top: 118px;
+    }
+    .section-label {
+      position: relative;
+      z-index: 2;
+      width: 282px;
+      margin: 0 auto 6px;
+    }
+    #speisekarte .section-label { background: var(--yellow-soft); }
+    .section-card {
+      width: min(var(--content-width), calc(100% - 42px));
+      min-height: 1000px;
+      margin: 0 auto;
+      padding: 68px 55px 72px;
+      border-radius: var(--radius);
+      background: var(--paper);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+    .section-title {
+      font-size: clamp(48px, 6.1vw, 61px);
+      margin-bottom: 58px;
+    }
+    .body-copy {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.46;
+      letter-spacing: .055em;
+    }
+    .body-copy + .body-copy { margin-top: 43px; }
+    .body-copy strong { font-weight: 700; }
+
+    .profile-card .section-title { margin-bottom: 49px; }
+    .profile-card .contact-block { margin-top: 56px; text-align: center; }
+    .contact-block .brand { margin: 0; font-weight: 700; font-size: 22px; }
+    .contact-block .address { margin: 6px 0 0; font-size: 19px; letter-spacing: .08em; }
+    .contact-links {
+      margin: 35px auto 0;
+      display: grid;
+      gap: 8px;
+      font-size: 16px;
+      letter-spacing: .08em;
+    }
+    .contact-links a { text-decoration: none; }
+    .contact-links a:hover { text-decoration: underline; }
+    .hours {
+      width: min(410px, 100%);
+      margin: 48px auto 0;
+      padding: 40px 0 38px;
+      border-top: 2px solid var(--line);
+      border-bottom: 2px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 13px 30px;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+    .hours span:nth-child(odd) { text-align: left; }
+    .hours span:nth-child(even) { text-align: left; }
+
+    .menu-card { padding-top: 74px; }
+    .menu-card .section-title { margin-bottom: 62px; }
+    .menu-cta-wrap {
+      margin: 49px auto 61px;
+      display: grid;
+      grid-template-columns: 82px 1fr 91px;
+      align-items: center;
+      gap: 13px;
+    }
+    .menu-sketch { width: 82px; height: 110px; }
+    .tap-sketch { width: 91px; height: 122px; align-self: end; }
+    .menu-cta {
+      width: 100%;
+      min-height: 126px;
+      border: 0;
+      border-radius: 19px;
+      background: var(--yellow-soft);
+      cursor: pointer;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: .045em;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .menu-cta:hover, .menu-cta:focus-visible { transform: scale(1.015); background: var(--yellow); }
+
+    .menu-panel {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height .75s ease, opacity .35s ease, margin .35s ease;
+      margin: 0;
+    }
+    .menu-panel.is-open {
+      max-height: 4200px;
+      opacity: 1;
+      margin: 62px 0 18px;
+    }
+    .menu-panel-inner {
+      padding: 44px 38px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.78);
+    }
+    .menu-panel h3 {
+      margin: 34px 0 12px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 35px;
+      font-weight: 600;
+      border-bottom: 2px solid var(--yellow);
+    }
+    .menu-panel h3:first-child { margin-top: 0; }
+    .menu-note { margin: 0 0 18px; font-size: 15px; font-style: italic; }
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(0,0,0,.13);
+    }
+    .menu-item b { font-size: 17px; }
+    .menu-item small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; }
+    .price { font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; font-weight: 600; }
+    .tag { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px; background: #59643a; color: white; font-size: 10px; text-transform: uppercase; }
+    .declaration { margin: 24px 0 0; font-size: 11px; line-height: 1.5; }
+    .official-menu-link {
+      width: fit-content;
+      margin: 29px auto 0;
+      padding: 14px 22px;
+      display: block;
+      border-radius: 999px;
+      background: var(--yellow);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .values-card .section-title { margin-bottom: 50px; }
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 37px 56px;
+    }
+    .value-grid h3 {
+      margin: 0 0 15px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .value-grid p { margin: 0; font-size: 16px; line-height: 1.45; letter-spacing: .035em; }
+
+    .team-card { padding-top: 66px; }
+    .team-card .section-title { margin-bottom: 48px; }
+    .team-list { display: grid; gap: 40px; }
+    .team-member {
+      display: grid;
+      grid-template-columns: 176px 1fr;
+      align-items: center;
+      gap: 37px;
+    }
+    .team-photo {
+      width: 176px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,.82);
+      background: linear-gradient(145deg, rgba(228,197,55,.82), rgba(109,76,41,.56));
+      box-shadow: 0 9px 20px rgba(0,0,0,.14);
+      color: rgba(255,255,255,.95);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 62px;
+      font-weight: 500;
+    }
+    .team-member:nth-child(2) .team-photo { background: linear-gradient(145deg, rgba(186,132,83,.72), rgba(67,46,29,.61)); }
+    .team-member:nth-child(3) .team-photo { background: linear-gradient(145deg, rgba(197,174,137,.84), rgba(92,85,68,.62)); }
+    .team-member h3 {
+      margin: 0 0 12px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .team-member p { margin: 0; font-size: 15px; line-height: 1.45; letter-spacing: .035em; }
+
+    .character-card .section-title { margin-bottom: 46px; }
+    .character-card .body-copy { text-align: center; }
+    .character-card .body-copy + .body-copy { margin-top: 51px; }
+
+    .present-card .section-title { margin-bottom: 72px; }
+    .idea-list { display: grid; gap: 54px; }
+    .idea {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+    .idea-icon {
+      width: 108px;
+      height: 108px;
+      display: grid;
+      place-items: center;
+    }
+    .idea-icon svg { width: 100%; height: 100%; stroke: #111; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .idea h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: .03em; }
+    .idea p { margin: 0; font-size: 15px; line-height: 1.45; letter-spacing: .04em; }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0,0,0,0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    @media (max-width: 680px) {
+      :root { --radius: 25px; }
+      .ccq-logo { top: max(16px, env(safe-area-inset-top)); left: 14px; width: 78px; }
+      .hero {
+        width: calc(100% - 24px);
+        min-height: 806px;
+        margin-top: 138px;
+        margin-bottom: 78px;
+        padding: 117px 20px 38px;
+      }
+      .business-card { top: -108px; width: calc(100% - 38px); }
+      .hero-name { font-size: 43px; }
+      .hero-subtitle { margin-top: 25px; font-size: 18px; }
+      .hero-location { font-size: 14px; }
+      .hero-nav { width: 244px; margin-top: 32px; gap: 11px; }
+      .pill, .section-label { min-height: 58px; font-size: 15px; }
+      .swipe-cue { margin-top: 13px; }
+      .content-section { margin-bottom: 78px; scroll-margin-top: 78px; }
+      .section-label { width: 220px; margin-bottom: 5px; }
+      .section-card {
+        width: calc(100% - 24px);
+        min-height: 780px;
+        padding: 52px 29px 55px;
+      }
+      .section-title { font-size: 43px; margin-bottom: 39px; }
+      .body-copy { font-size: 17px; line-height: 1.52; letter-spacing: .035em; }
+      .body-copy + .body-copy { margin-top: 31px; }
+      .profile-card .section-title { margin-bottom: 37px; }
+      .profile-card .contact-block { margin-top: 38px; }
+      .hours { margin-top: 35px; padding: 30px 0; gap: 10px 15px; font-size: 16px; }
+      .contact-links { margin-top: 26px; font-size: 12px; }
+      .contact-block .address { font-size: 14px; }
+      .menu-card { padding-top: 53px; }
+      .menu-card .section-title { margin-bottom: 38px; }
+      .menu-cta-wrap { margin: 35px -13px 42px; grid-template-columns: 53px 1fr 57px; gap: 5px; }
+      .menu-sketch { width: 53px; height: 80px; }
+      .tap-sketch { width: 57px; height: 85px; }
+      .menu-cta { min-height: 84px; border-radius: 14px; font-size: 22px; }
+      .menu-panel.is-open { margin-top: 42px; }
+      .menu-panel-inner { padding: 29px 20px; }
+      .menu-panel h3 { font-size: 29px; }
+      .value-grid { grid-template-columns: 1fr; gap: 29px; }
+      .value-grid h3 { font-size: 28px; }
+      .team-list { gap: 35px; }
+      .team-member { grid-template-columns: 108px 1fr; gap: 20px; }
+      .team-photo { width: 108px; font-size: 43px; }
+      .team-member h3 { font-size: 26px; }
+      .team-member p { font-size: 13px; }
+      .character-card .body-copy + .body-copy { margin-top: 38px; }
+      .present-card .section-title { margin-bottom: 48px; }
+      .idea-list { gap: 39px; }
+      .idea { grid-template-columns: 74px 1fr; gap: 21px; }
+      .idea-icon { width: 74px; height: 74px; }
+      .idea h3 { font-size: 17px; }
+      .idea p { font-size: 13px; }
+    }
+
+    @media (max-width: 370px) {
+      .hero { padding-left: 14px; padding-right: 14px; }
+      .hero-name { font-size: 39px; }
+      .hero-nav { width: 228px; }
+      .section-card { padding-left: 23px; padding-right: 23px; }
+      .team-member { grid-template-columns: 88px 1fr; gap: 17px; }
+      .team-photo { width: 88px; font-size: 37px; }
+      .menu-cta { font-size: 18px; }
+    }
+
+    @media (min-width: 1100px) {
+      .ccq-logo { left: calc(50% - 510px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-    <header class="header">
+  <div class="viewport-background" aria-hidden="true"></div>
+  <img class="ccq-logo" src="assets/ccq-logo.png" alt="CCQ CharacterCard">
 
-(2/5)
-        <span class="logo-text">SEVILLA</span>
-    </header>
-    
-    <div class="hero">
-        <span class="hero-tagline">"Der Name verpflichtet"</span>
-        <span class="hero-sub">TAPAS & WEIN</span>
-    </div>
-    
-    <div class="container">
-        <div class="nav-pills">
-            <button class="nav-pill active">Profil</button>
-            <button class="nav-pill">Karte</button>
-            <button class="nav-pill">Charakter</button>
-            <button class="nav-pill">Wein</button>
-            <button class="nav-pill">Kontakt</button>
+  <main class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <button class="business-card" type="button" aria-label="Visitenkarte drehen" aria-pressed="false" title="Visitenkarte drehen">
+        <span class="business-card-inner">
+          <span class="card-face front"><img src="assets/business-card-contact.jpg" alt="Sevilla Aarau Visitenkarte mit Kontakt und Öffnungszeiten"></span>
+          <span class="card-face back"><img src="assets/business-card-logo.jpg" alt="Sevilla – Tapas und Wein"></span>
+        </span>
+      </button>
+
+      <h1 class="hero-name" id="hero-title">SEVILLA</h1>
+      <p class="hero-subtitle">TAPAS &amp; WEIN</p>
+      <p class="hero-location"><span class="pin">📍</span> Aarau</p>
+
+      <nav class="hero-nav" aria-label="Seitennavigation">
+        <a class="pill" href="#profil">PROFIL</a>
+        <a class="pill menu-pill" href="#speisekarte">SPEISEKARTE</a>
+        <a class="pill" href="#werte">WERTE</a>
+        <a class="pill" href="#team">TEAM</a>
+        <a class="pill" href="#character">CHARACTER</a>
+        <a class="pill" href="#praesent">PRÄSENT</a>
+      </nav>
+      <div class="swipe-cue" aria-hidden="true">SWIPE</div>
+    </section>
+
+    <section class="content-section" id="profil" aria-labelledby="profil-title">
+      <div class="section-label">PROFIL</div>
+      <div class="section-card profile-card">
+        <h2 class="section-title" id="profil-title">SEVILLA</h2>
+        <p class="hero-subtitle">TAPAS &amp; WEIN</p>
+        <p class="hero-location"><span class="pin">📍</span> Aarau (CH)</p>
+
+        <div class="hours" aria-label="Öffnungszeiten">
+          <span>Di, Mi</span><span>17:00 - 23:00</span>
+          <span>Do, Fr, Sa</span><span>17:00 - 23:30</span>
+          <span>Sa</span><span>11:30 - 23:30</span>
+          <span>So, Mo</span><span>Ruhetag</span>
         </div>
-        
-        <section class="section" id="profil">
-            <h2 class="section-title">Profil</h2>
-            <p class="section-text">
-                Die ehemalige spanische Einwandererbeiz aus den Zwanziger Jahren im Herzen der Aarauer Altstadt. Hier stehen Tapas und Weine auf der Karte, aber auch Rindfleischtatar, Portwein, Crema Catalana und Carajillo — immer frisch zubereitet und mit Liebe ausgesucht.
-            </p>
-        </section>
-        
-        <section class="section" id="karte">
-            <h2 class="section-title">Tapas y Más</h2>
+
+        <div class="contact-block">
+          <p class="brand">Sevilla</p>
+          <p class="address">Kirchgasse 4, 5000 Aarau</p>
+          <div class="contact-links">
+            <a href="tel:+41628222521">Telefon: 062 822 25 21</a>
+            <a href="mailto:info@sevilla-aarau.ch">E-Mail: info@sevilla-aarau.ch</a>
+            <a href="https://sevilla-aarau.ch" target="_blank" rel="noreferrer">Webseite: sevilla-aarau.ch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="speisekarte" aria-labelledby="menu-title">
+      <div class="section-label">SPEISEKARTE</div>
+      <div class="section-card menu-card">
+        <h2 class="section-title" id="menu-title">TAPAS &amp; WEIN</h2>
+        <p class="body-copy">Diese Speisekarte zeigt nicht nur, was es gibt – <strong>sie erklärt, was dich erwartet.</strong></p>
+
+        <div class="menu-cta-wrap">
+          <svg class="menu-sketch" viewBox="0 0 90 120" aria-hidden="true">
+            <path d="M17 8 70 4q8 1 9 9l7 91q1 8-8 9l-59 3q-8 0-9-8L4 21q-1-9 8-11Z" fill="none" stroke="#111" stroke-width="2.4"/>
+            <text x="18" y="31" font-family="Montserrat, sans-serif" font-size="17" transform="rotate(-4 18 31)">MENU</text>
+            <path d="m24 43 37-3M23 51l28-3M23 62l41-3M25 72l31-2M25 82l39-3" stroke="#111" fill="none" stroke-width="1.5"/>
+            <path d="m9 99 14-10 8 13 8-16 12 18" stroke="#111" fill="none" stroke-width="2"/>
+          </svg>
+          <button class="menu-cta" type="button" aria-expanded="false" aria-controls="menu-panel">SPEISEKARTE</button>
+          <svg class="tap-sketch" viewBox="0 0 100 130" aria-hidden="true">
+            <path d="M42 31v43m0-43q0-7 5-7t5 7v24m0-24q0-7 5-7t5 7v26m0-20q0-7 5-7t5 7v28m0-17q1-7 7-6 6 1 6 8v34q0 23-24 30-18 4-29-10L11 90q-5-7 1-11 5-4 11 2l9 10V31q0-7 5-7t5 7Z" fill="none" stroke="#111" stroke-width="3"/>
+            <path d="M27 8 22 0M14 15 4 10M67 10l6-9M80 20l10-2" fill="none" stroke="#111" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <p class="body-copy">Sie macht Gerichte verständlich und vorstellbar, <strong>gibt Sicherheit bei der Auswahl</strong> und nimmt die Unsicherheit vor Unbekanntem.</p>
+        <p class="body-copy">So entsteht Vertrauen in die eigene Entscheidung – und aus Sicherheit die <strong>Lust, Neues zu probieren.</strong></p>
+
+        <div class="menu-panel" id="menu-panel">
+          <div class="menu-panel-inner">
+            <h3>Aperitivos</h3>
             <p class="menu-note">Pro Person empfehlen wir 4 Tapas</p>
-            
-            <div class="menu-category">
-                <h3 class="menu-category-title">Aperitivos</h3>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Aceitunas Gordal</div>
-                        <div class="menu-item-desc">Große grüne Priorat-Oliven in Salzlake</div>
-                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
-                    </div>
-                    <div class="menu-item-price">CHF 7</div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Pan con Tomate</div>
-                        <div class="menu-item-desc">Geröstetes Brot, Tomate, Flor de Sal & Olivenöl</div>
-                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
-                    </div>
-                    <div class="menu-item-price">CHF 7.50</div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Sardinas / Sardinillas</div>
-                        <div class="menu-item-desc">Premium Dosensardinen</div>
-                    </div>
-                    <div class="menu-item-price">CHF 13 / 16</div>
-                </div>
-            </div>
-            
-            <div class="menu-category">
-                <h3 class="menu-category-title">Quesos & Chacinas</h3>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Manchego Marinado</div>
-                        <div class="menu-item-desc">Marinierter Manchego, Kräuter, Oliven, Kapern</div>
-                        <div class="menu-item-tags"><span class="diet-tag diet-vegi">Vegi</span></div>
-                    </div>
-                    <div class="menu-item-price">CHF 10.50</div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Jamón Ibérica Paleta</div>
-                        <div class="menu-item-desc">Rohschinken Ibérico-Schwein, 24 Mt. gereift</div>
-                    </div>
-                    <div class="menu-item-price">CHF 21</div>
-                </div>
-            </div>
-            
-            <div class="menu-category">
-                <h3 class="menu-category-title">Sin Carne</h3>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Patatas Bravas</div>
-                        <div class="menu-item-desc">Kartoffeln, Salsa Brava & Alioli</div>
+            <div class="menu-item"><div><b>Aceitunas Gordal</b><small>Große grüne Priorat-Oliven in Salzlake</small><span class="tag">Vegan</span></div><span class="price">CHF 7</span></div>
+            <div class="menu-item"><div><b>Pan con Tomate</b><small>Geröstetes Brot, Tomate, Flor de Sal &amp; Olivenöl</small><span class="tag">Vegan</span></div><span class="price">CHF 7.50</span></div>
+            <div class="menu-item"><div><b>Sardinas / Sardinillas</b><small>Premium Dosensardinen</small></div><span class="price">CHF 13 / 16</span></div>
 
-(3/5)
-                        v<div class="menu-item-tags"><span class="diet-tag diet-vegi">Vegi</span></div>
-                    </div>
-                    <div class="menu-item-price">CHF 11</div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Albóndigas Veganas</div>
-                        <div class="menu-item-desc">Hausgemachte Gemüsebällchen & Tomate Frito</div>
-                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
-                    </div>
-                    <div class="menu-item-price">CHF 13</div>
-                </div>
-            </div>
-            
-            <div class="menu-category">
-                <h3 class="menu-category-title">Paella</h3>
-                <p class="menu-note">Zubereitungszeit ca. 30 Minuten</p>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Paella de Verdura</div>
-                        <div class="menu-item-desc">Gemüse, Pimientos de Padrón & Artischocken</div>
-                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
-                    </div>
-                    <div class="menu-item-price">CHF 26</div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Paella de Marisco</div>
-                        <div class="menu-item-desc">Meeresfrüchte & Gemüse</div>
-                    </div>
-                    <div class="menu-item-price">CHF 35</div>
-                </div>
-            </div>
-            
-            <div class="menu-category">
-                <h3 class="menu-category-title">Postres</h3>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Crema Catalana</div>
-                        <div class="menu-item-desc">Gebrannte katalanische Creme</div>
-                        <div class="menu-item-tags"><span class="diet-tag diet-vegi">Vegi</span></div>
-                    </div>
-                    <div class="menu-item-price">CHF 11</div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-info">
-                        <div class="menu-item-name">Sorbete de Limón al Cava</div>
-                        <div class="menu-item-desc">Zitronensorbet & Cava</div>
-                        <div class="menu-item-tags"><span class="diet-tag diet-vegan">Vegan</span></div>
-                    </div>
-                    <div class="menu-item-price">CHF 11</div>
-                </div>
-            </div>
-            
-            <div class="declaration">
-                Charcuterie & Abanico Ibérico: Spanien · Poulet & Rindfleisch: Schweiz · Boquerones: Wildfang Sardinien · Gambas: Zucht Vietnam · Pulpo: Indonesien · Calamares: Südatlantik · Bacalao: Spanien · Eier & Brot: Schweiz
-            </div>
-        </section>
-        
-        <section class="section" id="charakter">
-            <h2 class="section-title">Charakter</h2>
-            <div class="invitation-box">
-                <div class="invitation-icon">✨</div>
-                <p class="invitation-text">
-                    Hier entsteht die Geschichte von Sevilla Aarau. Wer steht hinter den Tapas und Weinen? Seit wann gibt es diesen Ort? Welche Geheimnisse birgt die ehemalige Einwandererbeiz aus den 1920ern?
-                </p>
-                <div class="invitation-status">Geschichte in Arbeit</div>
-            </div>
-        </section>
-        
-        <section class="section" id="wein">
-            <h2 class="section-title">Wein</h2>
-            <p class="section-text">
-                Unsere Weinkarte ist sorgfältig kuratiert — von Sherry über spanische Rotweine bis hin zu lokalen Schweizer Tropfen. Die vollständige Auswahl findest du auf unserer Website.
-            </p>
+            <h3>Quesos &amp; Chacinas</h3>
+            <div class="menu-item"><div><b>Manchego Marinado</b><small>Marinierter Manchego, Kräuter, Oliven, Kapern</small><span class="tag">Vegi</span></div><span class="price">CHF 10.50</span></div>
+            <div class="menu-item"><div><b>Jamón Ibérica Paleta</b><small>Rohschinken Ibérico-Schwein, 24 Mt. gereift</small></div><span class="price">CHF 21</span></div>
 
-(4/5)
-            <p style="margin-top: 12px;">
-                <a href="https://sevilla-aarau.ch/wein/" style="color: var(--primary); text-decoration: underline;">→ Zur vollständigen Weinkarte</a>
-            </p>
-        </section>
-        
-        <section class="section" id="kontakt">
-            <h2 class="section-title">Kontakt</h2>
-            <div class="contact-info">
-                <div class="contact-item">📍 Kirchgasse 4, 5000 Aarau</div>
-                <div class="contact-item">📞 062 822 25 21</div>
-                <div class="contact-item">✉️ info@sevilla-aarau.ch</div>
-                <div class="contact-item">🌐 sevilla-aarau.ch</div>
-            </div>
-            
-            <h3 style="margin-top: 24px; margin-bottom: 12px; font-family: 'Playfair Display', serif;">Öffnungszeiten</h3>
-            <div class="hours-grid">
-                <span class="hours-day">Di–Mi:</span><span class="hours-time">17:00–23:00</span>
-                <span class="hours-day">Do–Fr:</span><span class="hours-time">17:00–23:30</span>
-                <span class="hours-day">Sa:</span><span class="hours-time">11:30–23:30</span>
-                <span class="hours-day">So–Mo:</span><span class="hours-time">Ruhetag</span>
-            </div>
-        </section>
-    </div>
-    
-    <footer class="footer">
-        <a href="tel:0628222521" class="footer-call">📞 Anrufen</a>
-        <a href="#" class="footer-reserve">TISCH RESERVIEREN</a>
-    </footer>
+            <h3>Sin Carne</h3>
+            <div class="menu-item"><div><b>Patatas Bravas</b><small>Kartoffeln, Salsa Brava &amp; Alioli</small><span class="tag">Vegi</span></div><span class="price">CHF 11</span></div>
+            <div class="menu-item"><div><b>Albóndigas Veganas</b><small>Hausgemachte Gemüsebällchen &amp; Tomate Frito</small><span class="tag">Vegan</span></div><span class="price">CHF 13</span></div>
+
+            <h3>Paella</h3>
+            <p class="menu-note">Zubereitungszeit ca. 30 Minuten</p>
+            <div class="menu-item"><div><b>Paella de Verdura</b><small>Gemüse, Pimientos de Padrón &amp; Artischocken</small><span class="tag">Vegan</span></div><span class="price">CHF 26</span></div>
+            <div class="menu-item"><div><b>Paella de Marisco</b><small>Meeresfrüchte &amp; Gemüse</small></div><span class="price">CHF 35</span></div>
+
+            <h3>Postres</h3>
+            <div class="menu-item"><div><b>Crema Catalana</b><small>Gebrannte katalanische Creme</small><span class="tag">Vegi</span></div><span class="price">CHF 11</span></div>
+            <div class="menu-item"><div><b>Sorbete de Limón al Cava</b><small>Zitronensorbet &amp; Cava</small><span class="tag">Vegan</span></div><span class="price">CHF 11</span></div>
+            <p class="declaration">Charcuterie &amp; Abanico Ibérico: Spanien · Poulet &amp; Rindfleisch: Schweiz · Boquerones: Wildfang Sardinien · Gambas: Zucht Vietnam · Pulpo: Indonesien · Calamares: Südatlantik · Bacalao: Spanien · Eier &amp; Brot: Schweiz</p>
+            <a class="official-menu-link" href="https://sevilla-aarau.ch/essen/" target="_blank" rel="noreferrer">Vollständige Speisekarte öffnen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="werte" aria-labelledby="werte-title">
+      <div class="section-label">WERTE</div>
+      <div class="section-card values-card">
+        <h2 class="section-title" id="werte-title">WAS UNS WICHTIG IST</h2>
+        <div class="value-grid">
+          <article><h3>Genuss</h3><p>Zeit haben. Teilen. Geniessen.</p></article>
+          <article><h3>Ehrlichkeit</h3><p>Keine Show. Keine Verkleidung.</p></article>
+          <article><h3>Nähe</h3><p>Persönlich, aufmerksam, echt.</p></article>
+          <article><h3>Qualität</h3><p>Gute Produkte, sauber gemacht.</p></article>
+          <article><h3>Leichtigkeit</h3><p>Unkompliziert und ungezwungen.</p></article>
+          <article><h3>Beständigkeit</h3><p>Wiederkommen, weil es sich richtig anfühlt.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="team" aria-labelledby="team-title">
+      <div class="section-label">TEAM</div>
+      <div class="section-card team-card">
+        <h2 class="section-title" id="team-title">GEMEINSAM FÜR DICH DA</h2>
+        <div class="team-list">
+          <article class="team-member">
+            <div class="team-photo" role="img" aria-label="Platzhalterbild für Danilo">D</div>
+            <div><h3>Danilo</h3><p>Gastgeber aus Überzeugung.<br>Verbindet Genuss mit echter Nähe.</p></div>
+          </article>
+          <article class="team-member">
+            <div class="team-photo" role="img" aria-label="Platzhalterbild für Ervis">E</div>
+            <div><h3>Ervis</h3><p>Hält den Raum zusammen.<br>Ruhig, aufmerksam, zuverlässig.</p></div>
+          </article>
+          <article class="team-member">
+            <div class="team-photo" role="img" aria-label="Platzhalterbild für Aitor">A</div>
+            <div><h3>Aitor</h3><p>Bringt Spanien auf den Teller.<br>Frisch, ehrlich und mit Erfahrung.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="character" aria-labelledby="character-title">
+      <div class="section-label">CHARACTER</div>
+      <div class="section-card character-card">
+        <h2 class="section-title" id="character-title">CHARACTER</h2>
+        <p class="body-copy">Character zeigt sich nicht darin, alles neu zu machen – sondern darin, <strong>zu wissen, was bleiben soll.</strong></p>
+        <p class="body-copy">Sevilla ist ein Ort für Menschen, die Genuss schätzen und Ehrlichkeit spüren.</p>
+        <p class="body-copy">Eine Tapas Bar im Herzen der Aarauer Altstadt – <strong>persönlich, warm und ungezwungen.</strong></p>
+        <p class="body-copy"><strong>Kein Konzept.<br>Kein Trend.</strong><br>Ein Ort, der aus Haltung lebt.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="praesent" aria-labelledby="praesent-title">
+      <div class="section-label">PRÄSENT</div>
+      <div class="section-card present-card">
+        <h2 class="section-title" id="praesent-title">GESCHENKIDEEN</h2>
+        <div class="idea-list">
+          <article class="idea">
+            <div class="idea-icon" aria-hidden="true"><svg viewBox="0 0 110 110"><path d="M12 43h86v55H12zM7 30h96v19H7zM55 30v68M23 30q-4-13 6-17 12-4 26 17M87 30q4-13-6-17-12-4-26 17"/></svg></div>
+            <div><h3>GUTSCHEIN</h3><p>Verschenke Genuss, Zeit und einen Abend im Sevilla.</p></div>
+          </article>
+          <article class="idea">
+            <div class="idea-icon" aria-hidden="true"><svg viewBox="0 0 110 110"><path d="M28 96h54M41 96l4-57h20l4 57M48 39q-7-11 1-24h12q8 13 1 24M45 57h20M40 68q-15-3-22 10 13 8 23 0M69 69q17-4 24 9-14 9-24 0M46 30h18"/></svg></div>
+            <div><h3>FLASCHE WEIN</h3><p>Ein Lieblingswein aus unserer Auswahl – persönlich ausgesucht.</p></div>
+          </article>
+          <article class="idea">
+            <div class="idea-icon" aria-hidden="true"><svg viewBox="0 0 110 110"><path d="M14 93h82M24 93V48q0-8 8-8h46q8 0 8 8v45M32 40q0-13 13-13h20q13 0 13 13M18 22q15 2 21-12 8 14 23 0 7 14 25 12M44 63h22M39 74h32"/></svg></div>
+            <div><h3>SPANISCHER GESCHENKKORB</h3><p>Feine Kleinigkeiten zum Teilen und Geniessen.</p></div>
+          </article>
+          <article class="idea">
+            <div class="idea-icon" aria-hidden="true"><svg viewBox="0 0 110 110"><path d="M13 20h84v54H13zM20 29h70M20 66h70M28 74v15M82 74v15M28 89h54M35 40h17v17H35zM60 40h17v17H60z"/></svg></div>
+            <div><h3>SPANISCHER ABEND</h3><p>Ein gemeinsamer Abend mit Tapas, Wein und Zeit.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const card = document.querySelector('.business-card');
+    card.addEventListener('click', () => {
+      const flipped = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', String(flipped));
+    });
+
+    const menuButton = document.querySelector('.menu-cta');
+    const menuPanel = document.querySelector('#menu-panel');
+    menuButton.addEventListener('click', () => {
+      const open = menuPanel.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      if (open) setTimeout(() => menuPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 180);
+    });
+  </script>
 </body>
 </html>
