@@ -204,6 +204,23 @@
       font-size: 14.08px;
       line-height: 1.625;
     }
+    .dialog-description:empty { display: none; }
+    .dialog-extras {
+      margin: 26px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      list-style: none;
+    }
+    .dialog-extra {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .dialog-extra-price { white-space: nowrap; font-weight: 700; }
+    .dialog-extras:empty { display: none; }
     .dialog-meta {
       margin-top: 30px;
       padding-top: 22px;
@@ -250,6 +267,7 @@
       .dialog-title { font-size: 22.4px; }
       .dialog-description,
       .dialog-price { font-size: 13.12px; line-height: 1.72; }
+      .dialog-extra { font-size: 12px; line-height: 1.6; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -263,14 +281,14 @@
   <main class="page">
     <header class="menu-header">
       <p class="eyebrow">SEVILLA AARAU</p>
-      <h1>SPEISEKARTE</h1>
-      <p class="header-copy">Tapas, Paella und spanische Desserts. Über „MORE INFO“ öffnen sich die Details zum jeweiligen Gericht.</p>
+      <h1>TAPAS Y MÁS</h1>
+      <p class="header-copy">Pro Person empfehlen wir 4 Tapas. Über „MORE INFO“ öffnen sich die Details zum jeweiligen Gericht.</p>
       <a class="back-link" href="../">ZUR CHARACTERCARD</a>
     </header>
 
     <div id="menu-content" aria-live="polite"></div>
 
-    <p class="declaration">Charcuterie &amp; Abanico Ibérico: Spanien · Poulet &amp; Rindfleisch: Schweiz · Boquerones: Wildfang Sardinien · Gambas: Zucht Vietnam · Pulpo: Indonesien · Calamares: Südatlantik · Bacalao: Spanien · Eier &amp; Brot: Schweiz</p>
+    <p class="declaration"><strong>Deklaration:</strong> Charcuterie: Spanien. Abanico Ibérico: Spanien. Poulet &amp; Rindfleisch: Schweiz. Boquerones: Wildfang Sardinien. Gambas: Zucht Vietnam. Pulpo: Indonesien. Calamares: Südatlantik. Bacalao: Spanien. Kabeljau: Dänemark. Hühnereier: Schweiz. Brot: Schweiz. Bei Fragen zu Lebensmittelunverträglichkeiten wenden Sie sich bitte an unsere Mitarbeitenden. Alle Preise in Schweizer Franken inkl. MwSt.</p>
   </main>
 
   <dialog id="dish-dialog" aria-labelledby="dialog-title">
@@ -279,6 +297,7 @@
       <p class="dialog-category" id="dialog-category"></p>
       <h2 class="dialog-title" id="dialog-title"></h2>
       <p class="dialog-description" id="dialog-description"></p>
+      <ul class="dialog-extras" id="dialog-extras"></ul>
       <div class="dialog-meta">
         <span class="tag" id="dialog-tag"></span>
         <span class="dialog-price" id="dialog-price"></span>
@@ -286,51 +305,9 @@
     </div>
   </dialog>
 
+  <script src="menu-data.js"></script>
   <script>
-    const menuData = [
-      {
-        category: "Aperitivos",
-        note: "Pro Person empfehlen wir 4 Tapas",
-        dishes: [
-          { name: "Aceitunas Gordal", description: "Große grüne Priorat-Oliven in Salzlake", tag: "Vegan", price: "CHF 7" },
-          { name: "Pan con Tomate", description: "Geröstetes Brot, Tomate, Flor de Sal & Olivenöl", tag: "Vegan", price: "CHF 7.50" },
-          { name: "Sardinas / Sardinillas", description: "Premium Dosensardinen", tag: "", price: "CHF 13 / 16" }
-        ]
-      },
-      {
-        category: "Quesos & Chacinas",
-        note: "",
-        dishes: [
-          { name: "Manchego Marinado", description: "Marinierter Manchego, Kräuter, Oliven, Kapern", tag: "Vegi", price: "CHF 10.50" },
-          { name: "Jamón Ibérica Paleta", description: "Rohschinken Ibérico-Schwein, 24 Mt. gereift", tag: "", price: "CHF 21" }
-        ]
-      },
-      {
-        category: "Sin Carne",
-        note: "",
-        dishes: [
-          { name: "Patatas Bravas", description: "Kartoffeln, Salsa Brava & Alioli", tag: "Vegi", price: "CHF 11" },
-          { name: "Albóndigas Veganas", description: "Hausgemachte Gemüsebällchen & Tomate Frito", tag: "Vegan", price: "CHF 13" }
-        ]
-      },
-      {
-        category: "Paella",
-        note: "Zubereitungszeit ca. 30 Minuten",
-        dishes: [
-          { name: "Paella de Verdura", description: "Gemüse, Pimientos de Padrón & Artischocken", tag: "Vegan", price: "CHF 26" },
-          { name: "Paella de Marisco", description: "Meeresfrüchte & Gemüse", tag: "", price: "CHF 35" }
-        ]
-      },
-      {
-        category: "Postres",
-        note: "",
-        dishes: [
-          { name: "Crema Catalana", description: "Gebrannte katalanische Creme", tag: "Vegi", price: "CHF 11" },
-          { name: "Sorbete de Limón al Cava", description: "Zitronensorbet & Cava", tag: "Vegan", price: "CHF 11" }
-        ]
-      }
-    ];
-
+    const menuData = window.menuData;
     const content = document.querySelector('#menu-content');
     const dialog = document.querySelector('#dish-dialog');
     const closeButton = dialog.querySelector('.dialog-close');
@@ -338,6 +315,7 @@
       category: document.querySelector('#dialog-category'),
       title: document.querySelector('#dialog-title'),
       description: document.querySelector('#dialog-description'),
+      extras: document.querySelector('#dialog-extras'),
       tag: document.querySelector('#dialog-tag'),
       price: document.querySelector('#dialog-price')
     };
@@ -386,6 +364,18 @@
       fields.category.textContent = category;
       fields.title.textContent = dish.name;
       fields.description.textContent = dish.description;
+      fields.extras.replaceChildren();
+      (dish.extras || []).forEach(extra => {
+        const item = document.createElement('li');
+        item.className = 'dialog-extra';
+        const text = document.createElement('span');
+        text.textContent = extra.text;
+        const price = document.createElement('span');
+        price.className = 'dialog-extra-price';
+        price.textContent = extra.price;
+        item.append(text, price);
+        fields.extras.appendChild(item);
+      });
       fields.tag.textContent = dish.tag;
       fields.price.textContent = dish.price;
       dialog.showModal();
