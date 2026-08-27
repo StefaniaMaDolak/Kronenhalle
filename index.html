@@ -264,64 +264,18 @@
       min-height: 64px;
       border: 0;
       border-radius: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: var(--yellow-soft);
       cursor: pointer;
+      text-decoration: none;
       font-size: 13px;
       line-height: 1.35;
       letter-spacing: .156em;
       transition: transform .2s ease, background .2s ease;
     }
     .menu-cta:hover, .menu-cta:focus-visible { transform: scale(1.015); background: var(--yellow); }
-
-    .menu-panel {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height .75s ease, opacity .35s ease, margin .35s ease;
-      margin: 0;
-    }
-    .menu-panel.is-open {
-      max-height: 4200px;
-      opacity: 1;
-      margin: 62px 0 18px;
-    }
-    .menu-panel-inner {
-      padding: 44px 38px;
-      border-radius: 24px;
-      background: rgba(255,255,255,.78);
-    }
-    .menu-panel h3 {
-      margin: 34px 0 12px;
-      font-family: "Montserrat", Arial, sans-serif;
-      font-size: 14.08px;
-      font-weight: 600;
-      border-bottom: 2px solid var(--yellow);
-    }
-    .menu-panel h3:first-child { margin-top: 0; }
-    .menu-note { margin: 0 0 18px; font-size: 14.08px; font-style: italic; }
-    .menu-item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px 18px;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(0,0,0,.13);
-    }
-    .menu-item b { font-size: 14.08px; }
-    .menu-item small { display: block; margin-top: 4px; font-size: 14.08px; line-height: 1.625; }
-    .price { font-family: "Montserrat", Arial, sans-serif; font-size: 14.08px; font-weight: 600; }
-    .tag { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px; background: #59643a; color: white; font-size: 10px; text-transform: uppercase; }
-    .declaration { margin: 24px 0 0; font-size: 11px; line-height: 1.5; }
-    .official-menu-link {
-      width: fit-content;
-      margin: 29px auto 0;
-      padding: 14px 22px;
-      display: block;
-      border-radius: 999px;
-      background: var(--yellow);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
 
     .values-card .section-title { margin-bottom: 50px; }
 
@@ -433,9 +387,6 @@
       .menu-sketch { width: 53px; height: 80px; }
       .tap-sketch { width: 57px; height: 85px; }
       .menu-cta { min-height: 64px; border-radius: 14px; font-size: 13px; }
-      .menu-panel.is-open { margin-top: 42px; }
-      .menu-panel-inner { padding: 29px 20px; }
-      .menu-panel h3 { font-size: 13.12px; }
       .team-list { gap: 35px; }
       .team-member { grid-template-columns: 76px 1fr; gap: 17px; }
       .team-photo { width: 76px; font-size: 27px; }
@@ -485,7 +436,7 @@
 
       <nav class="hero-nav" aria-label="Seitennavigation">
         <a class="pill" href="#profil">PROFIL</a>
-        <a class="pill menu-pill" href="#speisekarte">SPEISEKARTE</a>
+        <a class="pill menu-pill" href="speisekarte/" target="_blank" rel="noopener">SPEISEKARTE</a>
         <a class="pill" href="#werte">WERTE</a>
         <a class="pill" href="#team">TEAM</a>
         <a class="pill" href="#character">CHARACTER</a>
@@ -533,7 +484,7 @@
             <path d="m24 43 37-3M23 51l28-3M23 62l41-3M25 72l31-2M25 82l39-3" stroke="#111" fill="none" stroke-width="1.5"/>
             <path d="m9 99 14-10 8 13 8-16 12 18" stroke="#111" fill="none" stroke-width="2"/>
           </svg>
-          <button class="menu-cta" type="button" aria-expanded="false" aria-controls="menu-panel">SPEISEKARTE</button>
+          <a class="menu-cta" href="speisekarte/" target="_blank" rel="noopener">SPEISEKARTE</a>
           <svg class="tap-sketch" viewBox="0 0 100 130" aria-hidden="true">
             <path d="M42 31v43m0-43q0-7 5-7t5 7v24m0-24q0-7 5-7t5 7v26m0-20q0-7 5-7t5 7v28m0-17q1-7 7-6 6 1 6 8v34q0 23-24 30-18 4-29-10L11 90q-5-7 1-11 5-4 11 2l9 10V31q0-7 5-7t5 7Z" fill="none" stroke="#111" stroke-width="3"/>
             <path d="M27 8 22 0M14 15 4 10M67 10l6-9M80 20l10-2" fill="none" stroke="#111" stroke-width="3"/>
@@ -543,34 +494,6 @@
         <p class="body-copy">Sie macht Gerichte verständlich und vorstellbar, <strong>gibt Sicherheit bei der Auswahl</strong> und nimmt die Unsicherheit vor Unbekanntem.</p>
         <p class="body-copy">So entsteht Vertrauen in die eigene Entscheidung – und aus Sicherheit die <strong>Lust, Neues zu probieren.</strong></p>
 
-        <div class="menu-panel" id="menu-panel">
-          <div class="menu-panel-inner">
-            <h3>Aperitivos</h3>
-            <p class="menu-note">Pro Person empfehlen wir 4 Tapas</p>
-            <div class="menu-item"><div><b>Aceitunas Gordal</b><small>Große grüne Priorat-Oliven in Salzlake</small><span class="tag">Vegan</span></div><span class="price">CHF 7</span></div>
-            <div class="menu-item"><div><b>Pan con Tomate</b><small>Geröstetes Brot, Tomate, Flor de Sal &amp; Olivenöl</small><span class="tag">Vegan</span></div><span class="price">CHF 7.50</span></div>
-            <div class="menu-item"><div><b>Sardinas / Sardinillas</b><small>Premium Dosensardinen</small></div><span class="price">CHF 13 / 16</span></div>
-
-            <h3>Quesos &amp; Chacinas</h3>
-            <div class="menu-item"><div><b>Manchego Marinado</b><small>Marinierter Manchego, Kräuter, Oliven, Kapern</small><span class="tag">Vegi</span></div><span class="price">CHF 10.50</span></div>
-            <div class="menu-item"><div><b>Jamón Ibérica Paleta</b><small>Rohschinken Ibérico-Schwein, 24 Mt. gereift</small></div><span class="price">CHF 21</span></div>
-
-            <h3>Sin Carne</h3>
-            <div class="menu-item"><div><b>Patatas Bravas</b><small>Kartoffeln, Salsa Brava &amp; Alioli</small><span class="tag">Vegi</span></div><span class="price">CHF 11</span></div>
-            <div class="menu-item"><div><b>Albóndigas Veganas</b><small>Hausgemachte Gemüsebällchen &amp; Tomate Frito</small><span class="tag">Vegan</span></div><span class="price">CHF 13</span></div>
-
-            <h3>Paella</h3>
-            <p class="menu-note">Zubereitungszeit ca. 30 Minuten</p>
-            <div class="menu-item"><div><b>Paella de Verdura</b><small>Gemüse, Pimientos de Padrón &amp; Artischocken</small><span class="tag">Vegan</span></div><span class="price">CHF 26</span></div>
-            <div class="menu-item"><div><b>Paella de Marisco</b><small>Meeresfrüchte &amp; Gemüse</small></div><span class="price">CHF 35</span></div>
-
-            <h3>Postres</h3>
-            <div class="menu-item"><div><b>Crema Catalana</b><small>Gebrannte katalanische Creme</small><span class="tag">Vegi</span></div><span class="price">CHF 11</span></div>
-            <div class="menu-item"><div><b>Sorbete de Limón al Cava</b><small>Zitronensorbet &amp; Cava</small><span class="tag">Vegan</span></div><span class="price">CHF 11</span></div>
-            <p class="declaration">Charcuterie &amp; Abanico Ibérico: Spanien · Poulet &amp; Rindfleisch: Schweiz · Boquerones: Wildfang Sardinien · Gambas: Zucht Vietnam · Pulpo: Indonesien · Calamares: Südatlantik · Bacalao: Spanien · Eier &amp; Brot: Schweiz</p>
-            <a class="official-menu-link" href="https://sevilla-aarau.ch/essen/" target="_blank" rel="noreferrer">Vollständige Speisekarte öffnen</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -642,13 +565,6 @@
       card.setAttribute('aria-pressed', String(flipped));
     });
 
-    const menuButton = document.querySelector('.menu-cta');
-    const menuPanel = document.querySelector('#menu-panel');
-    menuButton.addEventListener('click', () => {
-      const open = menuPanel.classList.toggle('is-open');
-      menuButton.setAttribute('aria-expanded', String(open));
-      if (open) setTimeout(() => menuPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 180);
-    });
   </script>
 </body>
 </html>

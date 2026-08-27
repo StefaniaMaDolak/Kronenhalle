@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d8c29f">
+  <meta name="description" content="Speisekarte des Sevilla Aarau – Tapas, Paella und Desserts">
+  <title>Speisekarte — Sevilla Aarau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #11100f;
+      --paper: rgba(255,255,255,.79);
+      --paper-strong: rgba(255,255,255,.96);
+      --yellow: #e4c537;
+      --yellow-soft: rgba(228,197,55,.86);
+      --green: #59643a;
+      --radius: 30px;
+      --content-width: 725px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 280px;
+      color: var(--ink);
+      font-family: "Montserrat", Arial, sans-serif;
+      background: #d8c29f;
+      overflow-x: hidden;
+    }
+    button, a { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    .viewport-background,
+    .viewport-background::after {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      pointer-events: none;
+      background: url("../assets/sevilla-background.jpg") center top / cover no-repeat;
+    }
+    .viewport-background::after {
+      z-index: -1;
+      background: rgba(244,221,182,.12);
+    }
+
+    .page {
+      width: min(var(--content-width), calc(100% - 42px));
+      margin: 64px auto 84px;
+    }
+
+    .menu-header,
+    .category,
+    .declaration {
+      width: 100%;
+      border-radius: var(--radius);
+      background: var(--paper);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .menu-header {
+      padding: 58px 55px 53px;
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 17px;
+      font-size: 14.08px;
+      letter-spacing: .18em;
+    }
+    h1,
+    .category-title,
+    .dialog-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      line-height: .98;
+      letter-spacing: .01em;
+    }
+    h1 { font-size: clamp(40px, 5.4vw, 64px); }
+    .header-copy {
+      max-width: 470px;
+      margin: 24px auto 0;
+      font-size: 14.08px;
+      line-height: 1.625;
+    }
+    .back-link {
+      width: fit-content;
+      min-height: 48px;
+      margin: 32px auto 0;
+      padding: 0 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-strong);
+      text-decoration: none;
+      font-size: 10.88px;
+      letter-spacing: .08em;
+    }
+
+    #menu-content { display: grid; gap: 28px; margin-top: 28px; }
+    .category { padding: 48px 55px 55px; }
+    .category-title {
+      font-size: clamp(20.8px, 3.4vw, 28.8px);
+      text-align: center;
+    }
+    .category-note {
+      margin: 15px 0 0;
+      text-align: center;
+      font-size: 14.08px;
+      line-height: 1.625;
+      font-style: italic;
+    }
+    .dish-list { display: grid; gap: 14px; margin-top: 34px; }
+    .dish {
+      padding: 21px 21px 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.84);
+      box-shadow: 0 8px 23px rgba(47,34,20,.07);
+    }
+    .dish-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: start;
+    }
+    .dish-name,
+    .dish-price {
+      margin: 0;
+      font-size: 14.08px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+    .dish-price { white-space: nowrap; }
+    .more-info {
+      min-width: 120px;
+      min-height: 44px;
+      margin: 17px 0 0 auto;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow-soft);
+      font-size: 10.88px;
+      letter-spacing: .08em;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .more-info:hover,
+    .more-info:focus-visible { transform: translateY(-2px); background: var(--yellow); }
+
+    .declaration {
+      margin-top: 28px;
+      padding: 32px 40px;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    dialog {
+      width: min(520px, calc(100% - 24px));
+      max-height: min(720px, calc(100dvh - 32px));
+      padding: 0;
+      border: 0;
+      border-radius: 28px;
+      color: var(--ink);
+      background: var(--paper-strong);
+      box-shadow: 0 26px 80px rgba(28,20,13,.34);
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: rgba(20,15,10,.54);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .dialog-inner { position: relative; padding: 48px 46px 44px; }
+    .dialog-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(228,197,55,.36);
+      font-size: 24px;
+      line-height: 1;
+    }
+    .dialog-category {
+      margin: 0 0 17px;
+      font-size: 10.88px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .dialog-title { padding-right: 36px; font-size: 28.8px; }
+    .dialog-description {
+      margin: 27px 0 0;
+      font-size: 14.08px;
+      line-height: 1.625;
+    }
+    .dialog-meta {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(17,16,15,.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .dialog-price { font-size: 14.08px; font-weight: 700; }
+    .tag {
+      display: inline-flex;
+      min-height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      align-items: center;
+      background: var(--green);
+      color: white;
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .tag:empty { display: none; }
+
+    @media (max-width: 680px) {
+      :root { --radius: 25px; }
+      .page { width: calc(100% - 24px); margin: 24px auto 58px; }
+      .menu-header { padding: 43px 29px 39px; }
+      .eyebrow { font-size: 10.88px; }
+      h1 { font-size: clamp(27.52px, 7.8vw, 34.4px); }
+      .header-copy { font-size: 13.12px; line-height: 1.72; }
+      .back-link { min-height: 44px; }
+      #menu-content { gap: 18px; margin-top: 18px; }
+      .category { padding: 38px 23px 42px; }
+      .category-title { font-size: 22.4px; }
+      .category-note { font-size: 13.12px; line-height: 1.72; }
+      .dish-list { margin-top: 28px; }
+      .dish { padding: 18px 17px 16px; }
+      .dish-name,
+      .dish-price { font-size: 13.12px; }
+      .more-info { min-width: 116px; }
+      .declaration { margin-top: 18px; padding: 27px 23px; }
+      .dialog-inner { padding: 43px 27px 34px; }
+      .dialog-title { font-size: 22.4px; }
+      .dialog-description,
+      .dialog-price { font-size: 13.12px; line-height: 1.72; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-background" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="menu-header">
+      <p class="eyebrow">SEVILLA AARAU</p>
+      <h1>SPEISEKARTE</h1>
+      <p class="header-copy">Tapas, Paella und spanische Desserts. Über „MORE INFO“ öffnen sich die Details zum jeweiligen Gericht.</p>
+      <a class="back-link" href="../">ZUR CHARACTERCARD</a>
+    </header>
+
+    <div id="menu-content" aria-live="polite"></div>
+
+    <p class="declaration">Charcuterie &amp; Abanico Ibérico: Spanien · Poulet &amp; Rindfleisch: Schweiz · Boquerones: Wildfang Sardinien · Gambas: Zucht Vietnam · Pulpo: Indonesien · Calamares: Südatlantik · Bacalao: Spanien · Eier &amp; Brot: Schweiz</p>
+  </main>
+
+  <dialog id="dish-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Fenster schließen">×</button>
+      <p class="dialog-category" id="dialog-category"></p>
+      <h2 class="dialog-title" id="dialog-title"></h2>
+      <p class="dialog-description" id="dialog-description"></p>
+      <div class="dialog-meta">
+        <span class="tag" id="dialog-tag"></span>
+        <span class="dialog-price" id="dialog-price"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const menuData = [
+      {
+        category: "Aperitivos",
+        note: "Pro Person empfehlen wir 4 Tapas",
+        dishes: [
+          { name: "Aceitunas Gordal", description: "Große grüne Priorat-Oliven in Salzlake", tag: "Vegan", price: "CHF 7" },
+          { name: "Pan con Tomate", description: "Geröstetes Brot, Tomate, Flor de Sal & Olivenöl", tag: "Vegan", price: "CHF 7.50" },
+          { name: "Sardinas / Sardinillas", description: "Premium Dosensardinen", tag: "", price: "CHF 13 / 16" }
+        ]
+      },
+      {
+        category: "Quesos & Chacinas",
+        note: "",
+        dishes: [
+          { name: "Manchego Marinado", description: "Marinierter Manchego, Kräuter, Oliven, Kapern", tag: "Vegi", price: "CHF 10.50" },
+          { name: "Jamón Ibérica Paleta", description: "Rohschinken Ibérico-Schwein, 24 Mt. gereift", tag: "", price: "CHF 21" }
+        ]
+      },
+      {
+        category: "Sin Carne",
+        note: "",
+        dishes: [
+          { name: "Patatas Bravas", description: "Kartoffeln, Salsa Brava & Alioli", tag: "Vegi", price: "CHF 11" },
+          { name: "Albóndigas Veganas", description: "Hausgemachte Gemüsebällchen & Tomate Frito", tag: "Vegan", price: "CHF 13" }
+        ]
+      },
+      {
+        category: "Paella",
+        note: "Zubereitungszeit ca. 30 Minuten",
+        dishes: [
+          { name: "Paella de Verdura", description: "Gemüse, Pimientos de Padrón & Artischocken", tag: "Vegan", price: "CHF 26" },
+          { name: "Paella de Marisco", description: "Meeresfrüchte & Gemüse", tag: "", price: "CHF 35" }
+        ]
+      },
+      {
+        category: "Postres",
+        note: "",
+        dishes: [
+          { name: "Crema Catalana", description: "Gebrannte katalanische Creme", tag: "Vegi", price: "CHF 11" },
+          { name: "Sorbete de Limón al Cava", description: "Zitronensorbet & Cava", tag: "Vegan", price: "CHF 11" }
+        ]
+      }
+    ];
+
+    const content = document.querySelector('#menu-content');
+    const dialog = document.querySelector('#dish-dialog');
+    const closeButton = dialog.querySelector('.dialog-close');
+    const fields = {
+      category: document.querySelector('#dialog-category'),
+      title: document.querySelector('#dialog-title'),
+      description: document.querySelector('#dialog-description'),
+      tag: document.querySelector('#dialog-tag'),
+      price: document.querySelector('#dialog-price')
+    };
+
+    menuData.forEach((group, categoryIndex) => {
+      const section = document.createElement('section');
+      section.className = 'category';
+      section.setAttribute('aria-labelledby', `category-${categoryIndex}`);
+
+      const heading = document.createElement('h2');
+      heading.className = 'category-title';
+      heading.id = `category-${categoryIndex}`;
+      heading.textContent = group.category;
+      section.appendChild(heading);
+
+      if (group.note) {
+        const note = document.createElement('p');
+        note.className = 'category-note';
+        note.textContent = group.note;
+        section.appendChild(note);
+      }
+
+      const list = document.createElement('div');
+      list.className = 'dish-list';
+
+      group.dishes.forEach((dish, dishIndex) => {
+        const article = document.createElement('article');
+        article.className = 'dish';
+        article.innerHTML = `
+          <div class="dish-line">
+            <h3 class="dish-name"></h3>
+            <p class="dish-price"></p>
+          </div>
+          <button class="more-info" type="button">MORE INFO</button>`;
+        article.querySelector('.dish-name').textContent = dish.name;
+        article.querySelector('.dish-price').textContent = dish.price;
+        article.querySelector('.more-info').addEventListener('click', () => openDish(group.category, dish));
+        list.appendChild(article);
+      });
+
+      section.appendChild(list);
+      content.appendChild(section);
+    });
+
+    function openDish(category, dish) {
+      fields.category.textContent = category;
+      fields.title.textContent = dish.name;
+      fields.description.textContent = dish.description;
+      fields.tag.textContent = dish.tag;
+      fields.price.textContent = dish.price;
+      dialog.showModal();
+    }
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      const rect = dialog.getBoundingClientRect();
+      const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+      if (outside) dialog.close();
+    });
+  </script>
+</body>
+</html>
