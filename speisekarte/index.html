@@ -163,13 +163,55 @@
       font-weight: 700;
     }
     .dish-price { white-space: nowrap; }
+    .dish-description {
+      margin: 10px 0 0;
+      max-width: 500px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(17,16,15,.78);
+    }
+    .dish-description:empty { display: none; }
+    .dish-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .dish-badges {
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .dish-badge {
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(89,100,58,.12);
+      color: #394326;
+      font-size: 9.5px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .dish-badge.is-animal {
+      background: rgba(228,197,55,.22);
+      color: #4c3c00;
+    }
+    .badge-icon { font-size: 14px; line-height: 1; }
     .more-info {
       min-width: 120px;
       min-height: 44px;
-      margin: 17px 0 0 auto;
+      margin: 0 0 0 auto;
       padding: 0 18px;
       border: 0;
       border-radius: 999px;
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -225,8 +267,40 @@
       text-transform: uppercase;
     }
     .dialog-title { padding-right: 36px; font-size: 28.8px; }
+    .dish-image-placeholder {
+      aspect-ratio: 16 / 9;
+      margin: 26px 0 0;
+      border: 1px dashed rgba(17,16,15,.28);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, rgba(228,197,55,.18), rgba(89,100,58,.09)),
+        rgba(255,255,255,.68);
+      color: rgba(17,16,15,.58);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .dialog-section { margin-top: 24px; }
+    .dialog-section-title {
+      margin: 0 0 7px;
+      font-size: 10px;
+      line-height: 1.4;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .dialog-section-copy {
+      margin: 0;
+      font-size: 14.08px;
+      line-height: 1.625;
+    }
+    .dialog-section-copy:empty::before {
+      content: "Bitte beim Service erfragen.";
+      color: rgba(17,16,15,.62);
+    }
     .dialog-description {
-      margin: 27px 0 0;
+      margin: 0;
       font-size: 14.08px;
       line-height: 1.625;
     }
@@ -326,7 +400,23 @@
       <button class="dialog-close" type="button" aria-label="Fenster schließen">×</button>
       <p class="dialog-category" id="dialog-category"></p>
       <h2 class="dialog-title" id="dialog-title"></h2>
-      <p class="dialog-description" id="dialog-description"></p>
+      <div class="dish-image-placeholder" role="img" aria-label="Bildplatzhalter für das Gericht">BILD FOLGT</div>
+      <section class="dialog-section" aria-labelledby="origin-heading">
+        <h3 class="dialog-section-title" id="origin-heading">Herkunft</h3>
+        <p class="dialog-section-copy" id="dialog-origin"></p>
+      </section>
+      <section class="dialog-section" aria-labelledby="description-heading">
+        <h3 class="dialog-section-title" id="description-heading">Beschreibung</h3>
+        <p class="dialog-description" id="dialog-description"></p>
+      </section>
+      <section class="dialog-section" aria-labelledby="allergens-heading">
+        <h3 class="dialog-section-title" id="allergens-heading">Allergene</h3>
+        <p class="dialog-section-copy" id="dialog-allergens"></p>
+      </section>
+      <section class="dialog-section" aria-labelledby="tip-heading">
+        <h3 class="dialog-section-title" id="tip-heading">Tipp &amp; Geschichte</h3>
+        <p class="dialog-section-copy" id="dialog-tip"></p>
+      </section>
       <ul class="dialog-extras" id="dialog-extras"></ul>
       <div class="dialog-meta">
         <span class="tag" id="dialog-tag"></span>
@@ -336,18 +426,34 @@
   </dialog>
 
   <script src="menu-data.js"></script>
+  <script src="menu-meta.js"></script>
   <script>
     const menuData = window.menuData;
+    const menuMeta = window.menuMeta || {};
     const content = document.querySelector('#menu-content');
     const dialog = document.querySelector('#dish-dialog');
     const closeButton = dialog.querySelector('.dialog-close');
     const fields = {
       category: document.querySelector('#dialog-category'),
       title: document.querySelector('#dialog-title'),
+      origin: document.querySelector('#dialog-origin'),
       description: document.querySelector('#dialog-description'),
+      allergens: document.querySelector('#dialog-allergens'),
+      tip: document.querySelector('#dialog-tip'),
       extras: document.querySelector('#dialog-extras'),
       tag: document.querySelector('#dialog-tag'),
       price: document.querySelector('#dialog-price')
+    };
+    const badgeConfig = {
+      Vegan: { icon: '🌿', animal: false },
+      Vegi: { icon: '🥬', animal: false },
+      Glutenfrei: { icon: 'GF', animal: false },
+      Schwein: { icon: '🐖', animal: true },
+      Rind: { icon: '🐄', animal: true },
+      Poulet: { icon: '🐓', animal: true },
+      Fisch: { icon: '🐟', animal: true },
+      Krustentiere: { icon: '🦐', animal: true },
+      Weichtiere: { icon: '🐙', animal: true }
     };
 
     menuData.forEach((group, categoryIndex) => {
@@ -371,7 +477,9 @@
       const list = document.createElement('div');
       list.className = 'dish-list';
 
-      group.dishes.forEach((dish, dishIndex) => {
+      group.dishes.forEach((dish) => {
+        const meta = menuMeta[dish.name] || {};
+        const badges = meta.badges || (dish.tag ? [dish.tag] : []);
         const article = document.createElement('article');
         article.className = 'dish';
         article.innerHTML = `
@@ -379,10 +487,29 @@
             <h3 class="dish-name"></h3>
             <p class="dish-price"></p>
           </div>
-          <button class="more-info" type="button">MORE INFO</button>`;
+          <p class="dish-description"></p>
+          <div class="dish-footer">
+            <div class="dish-badges" aria-label="Kennzeichnungen"></div>
+            <button class="more-info" type="button">MORE INFO</button>
+          </div>`;
         article.querySelector('.dish-name').textContent = dish.name;
         article.querySelector('.dish-price').textContent = dish.price;
-        article.querySelector('.more-info').addEventListener('click', () => openDish(group.category, dish));
+        article.querySelector('.dish-description').textContent = dish.description || 'Deutsche Beschreibung folgt.';
+        const badgeContainer = article.querySelector('.dish-badges');
+        badges.forEach(label => {
+          const config = badgeConfig[label] || { icon: '•', animal: false };
+          const badge = document.createElement('span');
+          badge.className = `dish-badge${config.animal ? ' is-animal' : ''}`;
+          const icon = document.createElement('span');
+          icon.className = 'badge-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = config.icon;
+          const text = document.createElement('span');
+          text.textContent = label;
+          badge.append(icon, text);
+          badgeContainer.appendChild(badge);
+        });
+        article.querySelector('.more-info').addEventListener('click', () => openDish(group.category, dish, meta, badges));
         list.appendChild(article);
       });
 
@@ -390,10 +517,13 @@
       content.appendChild(section);
     });
 
-    function openDish(category, dish) {
+    function openDish(category, dish, meta, badges) {
       fields.category.textContent = category;
       fields.title.textContent = dish.name;
-      fields.description.textContent = dish.description;
+      fields.origin.textContent = meta.origin || 'Bitte beim Service erfragen.';
+      fields.description.textContent = dish.description || 'Deutsche Beschreibung folgt.';
+      fields.allergens.textContent = meta.allergens || 'Verbindliche Allergenangaben bitte beim Service erfragen.';
+      fields.tip.textContent = meta.tip || 'Weitere Informationen folgen nach Rücksprache mit dem Restaurant.';
       fields.extras.replaceChildren();
       (dish.extras || []).forEach(extra => {
         const item = document.createElement('li');
@@ -406,7 +536,7 @@
         item.append(text, price);
         fields.extras.appendChild(item);
       });
-      fields.tag.textContent = dish.tag;
+      fields.tag.textContent = badges.join(' · ');
       fields.price.textContent = dish.price;
       dialog.showModal();
     }

@@ -112,7 +112,7 @@ window.menuData = [
       { name: "COPA MÁLAGA", description: "Hausgemachte Rahmglace, Rosinen & süsser Sherry", tag: "Vegi", price: "CHF 6" },
       { name: "SORBETE DE LIMÓN AL CAVA", description: "Zitronensorbet & Cava", tag: "Vegan", price: "CHF 11" },
       { name: "SORBETE DE CASSIS Y LICOR", description: "Cassissorbet & Cassislikör", tag: "Vegan", price: "CHF 11" },
-      { name: "HELADOS", description: "", tag: "", price: "CHF 5 / Kugel" }
+      { name: "HELADOS", description: "Glacé – verfügbare Sorten bitte beim Service erfragen", tag: "", price: "CHF 5 / Kugel" }
     ]
   }
 ];
