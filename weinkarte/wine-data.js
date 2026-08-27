@@ -91,6 +91,8 @@ window.wineData = [
     category: "UNSER ONLINESHOP",
     note: "Unsere Weine gibt es auch für den Weinkeller zuhause. Und Gutscheine gibt’s hier ebenfalls. Wir wünschen viel Spass beim Einkaufen!",
     promo: "VINO",
+    link: "https://www.sevilla-aarau.ch/onlineshop/",
+    linkLabel: "ZUM ONLINESHOP",
     wines: []
   },
   {

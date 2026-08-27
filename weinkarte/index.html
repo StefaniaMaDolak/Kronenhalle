@@ -14,8 +14,8 @@
       --ink: #11100f;
       --paper: rgba(255,255,255,.79);
       --paper-strong: rgba(255,255,255,.96);
-      --yellow: #e4c537;
-      --yellow-soft: rgba(228,197,55,.86);
+      --wine: #741f35;
+      --wine-soft: #8a2a43;
       --green: #59643a;
       --radius: 30px;
       --content-width: 725px;
@@ -125,7 +125,8 @@
     }
     .menu-tab.is-active {
       border-color: transparent;
-      background: var(--yellow);
+      color: #fff;
+      background: var(--wine);
     }
     .menu-tab.is-pending { opacity: .62; }
 
@@ -173,13 +174,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--yellow-soft);
+      color: #fff;
+      background: var(--wine-soft);
       font-size: 10.88px;
       letter-spacing: .08em;
       transition: transform .18s ease, background .18s ease;
     }
     .more-info:hover,
-    .more-info:focus-visible { transform: translateY(-2px); background: var(--yellow); }
+    .more-info:focus-visible { transform: translateY(-2px); background: var(--wine); }
 
     .declaration {
       margin-top: 28px;
@@ -214,7 +216,8 @@
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background: rgba(228,197,55,.36);
+      color: #fff;
+      background: rgba(116,31,53,.88);
       font-size: 24px;
       line-height: 1;
     }
@@ -334,6 +337,25 @@
       font-size: 31px;
       letter-spacing: .12em;
     }
+    .promo-link {
+      width: fit-content;
+      min-height: 46px;
+      margin: 24px auto 0;
+      padding: 0 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: var(--wine);
+      text-decoration: none;
+      font-size: 10.88px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .promo-link:hover,
+    .promo-link:focus-visible { transform: translateY(-2px); background: #5f172a; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; }
@@ -347,7 +369,7 @@
     <header class="menu-header">
       <p class="eyebrow">SEVILLA AARAU</p>
       <h1>MENU</h1>
-      <p class="header-copy">Spanische Weine, Cava und ausgewählte Begleiter. Über „MORE INFO“ öffnen sich Herkunft, Rebsorten und Ausbau.</p>
+      <p class="header-copy">Spanische Weine, Cava und ausgewählte Begleiter. Über „MEHR INFO“ öffnen sich Herkunft, Rebsorten und Ausbau.</p>
       <a class="back-link" href="../">ZUR CHARACTERCARD</a>
       <nav class="menu-switcher" aria-label="Kartenauswahl">
         <a class="menu-tab" href="../speisekarte/">SPEISEKARTE</a>
@@ -418,6 +440,16 @@
         section.appendChild(mark);
       }
 
+      if (group.link) {
+        const link = document.createElement('a');
+        link.className = 'promo-link';
+        link.href = group.link;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = group.linkLabel || 'ZUM ONLINESHOP';
+        section.appendChild(link);
+      }
+
       if (group.wines.length) {
         const list = document.createElement('div');
         list.className = 'dish-list';
@@ -430,7 +462,7 @@
               <h3 class="dish-name"></h3>
               <p class="dish-price"></p>
             </div>
-            <button class="more-info" type="button">MORE INFO</button>`;
+            <button class="more-info" type="button">MEHR INFO</button>`;
           article.querySelector('.dish-name').textContent = wine.name;
           article.querySelector('.dish-price').textContent = wine.price;
           article.querySelector('.more-info').addEventListener('click', () => openWine(group.category, wine));
