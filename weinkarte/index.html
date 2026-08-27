@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d8c29f">
+  <meta name="description" content="Weinkarte des Sevilla Aarau – spanische Weine und Cava">
+  <title>Weinkarte — Sevilla Aarau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #11100f;
+      --paper: rgba(255,255,255,.79);
+      --paper-strong: rgba(255,255,255,.96);
+      --yellow: #e4c537;
+      --yellow-soft: rgba(228,197,55,.86);
+      --green: #59643a;
+      --radius: 30px;
+      --content-width: 725px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 280px;
+      color: var(--ink);
+      font-family: "Montserrat", Arial, sans-serif;
+      background: #d8c29f;
+      overflow-x: hidden;
+    }
+    button, a { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    .viewport-background,
+    .viewport-background::after {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      pointer-events: none;
+      background: url("../assets/sevilla-background.jpg") center top / cover no-repeat;
+    }
+    .viewport-background::after {
+      z-index: -1;
+      background: rgba(244,221,182,.12);
+    }
+
+    .page {
+      width: min(var(--content-width), calc(100% - 42px));
+      margin: 64px auto 84px;
+    }
+
+    .menu-header,
+    .category,
+    .declaration {
+      width: 100%;
+      border-radius: var(--radius);
+      background: var(--paper);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .menu-header {
+      padding: 58px 55px 53px;
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 17px;
+      font-size: 14.08px;
+      letter-spacing: .18em;
+    }
+    h1,
+    .category-title,
+    .dialog-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      line-height: .98;
+      letter-spacing: .01em;
+    }
+    h1 { font-size: clamp(40px, 5.4vw, 64px); }
+    .header-copy {
+      max-width: 470px;
+      margin: 24px auto 0;
+      font-size: 14.08px;
+      line-height: 1.625;
+    }
+    .back-link {
+      width: fit-content;
+      min-height: 48px;
+      margin: 32px auto 0;
+      padding: 0 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-strong);
+      text-decoration: none;
+      font-size: 10.88px;
+      letter-spacing: .08em;
+    }
+    .menu-switcher {
+      width: min(100%, 360px);
+      margin: 14px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .menu-tab {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid rgba(17,16,15,.1);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      background: var(--paper-strong);
+      text-decoration: none;
+      font-size: 10.88px;
+      letter-spacing: .08em;
+    }
+    .menu-tab.is-active {
+      border-color: transparent;
+      background: var(--yellow);
+    }
+    .menu-tab.is-pending { opacity: .62; }
+
+    #menu-content { display: grid; gap: 28px; margin-top: 28px; }
+    .category { padding: 48px 55px 55px; }
+    .category-title {
+      font-size: clamp(20.8px, 3.4vw, 28.8px);
+      text-align: center;
+    }
+    .category-note {
+      margin: 15px 0 0;
+      text-align: center;
+      font-size: 14.08px;
+      line-height: 1.625;
+      font-style: italic;
+    }
+    .dish-list { display: grid; gap: 14px; margin-top: 34px; }
+    .dish {
+      padding: 21px 21px 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.84);
+      box-shadow: 0 8px 23px rgba(47,34,20,.07);
+    }
+    .dish-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: start;
+    }
+    .dish-name,
+    .dish-price {
+      margin: 0;
+      font-size: 14.08px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+    .dish-price { white-space: nowrap; }
+    .more-info {
+      min-width: 120px;
+      min-height: 44px;
+      margin: 17px 0 0 auto;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow-soft);
+      font-size: 10.88px;
+      letter-spacing: .08em;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .more-info:hover,
+    .more-info:focus-visible { transform: translateY(-2px); background: var(--yellow); }
+
+    .declaration {
+      margin-top: 28px;
+      padding: 32px 40px;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    dialog {
+      width: min(520px, calc(100% - 24px));
+      max-height: min(720px, calc(100dvh - 32px));
+      padding: 0;
+      border: 0;
+      border-radius: 28px;
+      color: var(--ink);
+      background: var(--paper-strong);
+      box-shadow: 0 26px 80px rgba(28,20,13,.34);
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: rgba(20,15,10,.54);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .dialog-inner { position: relative; padding: 48px 46px 44px; }
+    .dialog-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(228,197,55,.36);
+      font-size: 24px;
+      line-height: 1;
+    }
+    .dialog-category {
+      margin: 0 0 17px;
+      font-size: 10.88px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .dialog-title { padding-right: 36px; font-size: 28.8px; }
+    .dialog-description {
+      margin: 27px 0 0;
+      font-size: 14.08px;
+      line-height: 1.625;
+    }
+    .dialog-description:empty { display: none; }
+    .dialog-extras {
+      margin: 26px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      list-style: none;
+    }
+    .dialog-extra {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .dialog-extra-price { white-space: nowrap; font-weight: 700; }
+    .dialog-extras:empty { display: none; }
+    .dialog-meta {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(17,16,15,.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .dialog-price { font-size: 14.08px; font-weight: 700; }
+    .tag {
+      display: inline-flex;
+      min-height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      align-items: center;
+      background: var(--green);
+      color: white;
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .tag:empty { display: none; }
+
+    @media (max-width: 680px) {
+      :root { --radius: 25px; }
+      .page { width: calc(100% - 24px); margin: 24px auto 58px; }
+      .menu-header { padding: 43px 29px 39px; }
+      .eyebrow { font-size: 10.88px; }
+      h1 { font-size: clamp(27.52px, 7.8vw, 34.4px); }
+      .header-copy { font-size: 13.12px; line-height: 1.72; }
+      .back-link { min-height: 44px; }
+      #menu-content { gap: 18px; margin-top: 18px; }
+      .category { padding: 38px 23px 42px; }
+      .category-title { font-size: 22.4px; }
+      .category-note { font-size: 13.12px; line-height: 1.72; }
+      .dish-list { margin-top: 28px; }
+      .dish { padding: 18px 17px 16px; }
+      .dish-name,
+      .dish-price { font-size: 13.12px; }
+      .more-info { min-width: 116px; }
+      .declaration { margin-top: 18px; padding: 27px 23px; }
+      .dialog-inner { padding: 43px 27px 34px; }
+      .dialog-title { font-size: 22.4px; }
+      .dialog-description,
+      .dialog-price { font-size: 13.12px; line-height: 1.72; }
+      .dialog-extra { font-size: 12px; line-height: 1.6; }
+    }
+
+
+    .wine-origin,
+    .wine-grapes,
+    .wine-aging { margin: 0; }
+    .wine-origin {
+      margin-top: 24px;
+      font-size: 11px;
+      line-height: 1.6;
+      letter-spacing: .07em;
+    }
+    .wine-grapes {
+      margin-top: 11px;
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+    .wine-aging {
+      margin-top: 18px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .wine-origin:empty,
+    .wine-grapes:empty,
+    .wine-aging:empty { display: none; }
+    .category.is-promo { text-align: center; }
+    .category.is-promo .category-note {
+      max-width: 470px;
+      margin-right: auto;
+      margin-left: auto;
+      font-style: normal;
+    }
+    .promo-mark {
+      margin: 26px 0 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 31px;
+      letter-spacing: .12em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-background" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="menu-header">
+      <p class="eyebrow">SEVILLA AARAU</p>
+      <h1>MENU</h1>
+      <p class="header-copy">Spanische Weine, Cava und ausgewählte Begleiter. Über „MORE INFO“ öffnen sich Herkunft, Rebsorten und Ausbau.</p>
+      <a class="back-link" href="../">ZUR CHARACTERCARD</a>
+      <nav class="menu-switcher" aria-label="Kartenauswahl">
+        <a class="menu-tab" href="../speisekarte/">SPEISEKARTE</a>
+        <a class="menu-tab is-active" href="./" aria-current="page">WEINKARTE</a>
+      </nav>
+    </header>
+
+    <div id="menu-content" aria-live="polite"></div>
+
+    <p class="declaration">Alle Preise in Schweizer Franken inkl. MwSt. Noch fehlende Bezeichnungen und Angaben werden mit dem Besitzer ergänzt.</p>
+  </main>
+
+  <dialog id="dish-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Fenster schließen">×</button>
+      <p class="dialog-category" id="dialog-category"></p>
+      <h2 class="dialog-title" id="dialog-title"></h2>
+      <p class="wine-origin" id="dialog-origin"></p>
+      <p class="wine-grapes" id="dialog-grapes"></p>
+      <p class="dialog-description" id="dialog-description"></p>
+      <p class="wine-aging" id="dialog-aging"></p>
+      <div class="dialog-meta">
+        <span class="tag" id="dialog-size"></span>
+        <span class="dialog-price" id="dialog-price"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="wine-data.js"></script>
+  <script>
+    const wineData = window.wineData;
+    const content = document.querySelector('#menu-content');
+    const dialog = document.querySelector('#dish-dialog');
+    const closeButton = dialog.querySelector('.dialog-close');
+    const fields = {
+      category: document.querySelector('#dialog-category'),
+      title: document.querySelector('#dialog-title'),
+      origin: document.querySelector('#dialog-origin'),
+      grapes: document.querySelector('#dialog-grapes'),
+      description: document.querySelector('#dialog-description'),
+      aging: document.querySelector('#dialog-aging'),
+      size: document.querySelector('#dialog-size'),
+      price: document.querySelector('#dialog-price')
+    };
+
+    wineData.forEach((group, categoryIndex) => {
+      const section = document.createElement('section');
+      section.className = `category${group.promo ? ' is-promo' : ''}`;
+      section.setAttribute('aria-labelledby', `category-${categoryIndex}`);
+
+      const heading = document.createElement('h2');
+      heading.className = 'category-title';
+      heading.id = `category-${categoryIndex}`;
+      heading.textContent = group.category;
+      section.appendChild(heading);
+
+      if (group.note) {
+        const note = document.createElement('p');
+        note.className = 'category-note';
+        note.textContent = group.note;
+        section.appendChild(note);
+      }
+
+      if (group.promo) {
+        const mark = document.createElement('p');
+        mark.className = 'promo-mark';
+        mark.textContent = group.promo;
+        section.appendChild(mark);
+      }
+
+      if (group.wines.length) {
+        const list = document.createElement('div');
+        list.className = 'dish-list';
+
+        group.wines.forEach(wine => {
+          const article = document.createElement('article');
+          article.className = 'dish';
+          article.innerHTML = `
+            <div class="dish-line">
+              <h3 class="dish-name"></h3>
+              <p class="dish-price"></p>
+            </div>
+            <button class="more-info" type="button">MORE INFO</button>`;
+          article.querySelector('.dish-name').textContent = wine.name;
+          article.querySelector('.dish-price').textContent = wine.price;
+          article.querySelector('.more-info').addEventListener('click', () => openWine(group.category, wine));
+          list.appendChild(article);
+        });
+
+        section.appendChild(list);
+      }
+      content.appendChild(section);
+    });
+
+    function openWine(category, wine) {
+      fields.category.textContent = category;
+      fields.title.textContent = wine.name;
+      fields.origin.textContent = wine.origin;
+      fields.grapes.textContent = wine.grapes;
+      fields.description.textContent = wine.description;
+      fields.aging.textContent = wine.aging;
+      fields.size.textContent = wine.open ? 'ANGABEN OFFEN' : wine.size;
+      fields.price.textContent = wine.price;
+      dialog.showModal();
+    }
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      const rect = dialog.getBoundingClientRect();
+      const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+      if (outside) dialog.close();
+    });
+  </script>
+</body>
+</html>
